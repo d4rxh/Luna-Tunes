@@ -130,20 +130,24 @@ class ThemeRuntime(settings: UserSettingsSource, themes: ThemePackageRepository)
     /** What decides the compiled result; anything else in settings is ignored (and never recompiles). */
     private data class Selection(val id: String?, val palette: MillenniumPalette, val parameters: Map<String, String>)
 
+    private val initialSettings = settings.userSettings.value
+    private val initialSelection = Selection(
+        initialSettings.selectedThemeId,
+        initialSettings.palette,
+        parametersFor(initialSettings.selectedThemeId, initialSettings.themeParameters),
+    )
+    private val initialLoaded = themes.themeFor(initialSelection.id, themes.installed.value)
+    private val initialCompiled = PrecompiledTheme.create(initialLoaded, initialSelection.palette, initialSelection.parameters)
+
     val precompiled: StateFlow<PrecompiledTheme> = combine(
         settings.userSettings.map { Selection(it.selectedThemeId, it.palette, parametersFor(it.selectedThemeId, it.themeParameters)) }
             .distinctUntilChanged(),
         themes.installed,
     ) { selection, installed -> Pair(themes.themeFor(selection.id, installed), selection) }
         .distinctUntilChanged { a, b -> a.first === b.first && a.second == b.second }
-        .mapLatest { (loaded, selection) -> PrecompiledTheme.create(loaded, selection.palette, selection.parameters) }
-        .stateIn(
-            scope,
-            SharingStarted.Eagerly,
-            PrecompiledTheme.create(
-                themes.themeFor(settings.userSettings.value.selectedThemeId, emptyList()),
-                settings.userSettings.value.palette,
-                parametersFor(settings.userSettings.value.selectedThemeId, settings.userSettings.value.themeParameters),
-            ),
-        )
+        .mapLatest { (loaded, selection) ->
+            if (loaded === initialLoaded && selection == initialSelection) initialCompiled
+            else PrecompiledTheme.create(loaded, selection.palette, selection.parameters)
+        }
+        .stateIn(scope, SharingStarted.Eagerly, initialCompiled)
 }
