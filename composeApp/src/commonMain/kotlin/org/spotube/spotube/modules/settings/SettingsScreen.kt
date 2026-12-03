@@ -42,6 +42,7 @@ import org.spotube.spotube.core.navigation.NavigationCommands
 import org.spotube.spotube.core.navigation.Routes
 import org.spotube.spotube.core.ui.component.ApplicationMainBar
 import spotube.composeapp.generated.resources.*
+import org.spotube.spotube.modules.settings.sections.aboutSection
 import org.spotube.spotube.modules.settings.sections.appearanceSection
 import org.spotube.spotube.modules.settings.sections.cacheSection
 import org.spotube.spotube.modules.settings.sections.desktopSection
@@ -162,6 +163,7 @@ private fun CompactSettingsContent(
                 updatesSection(
                     settings = settings,
                     settingsViewModel = settingsViewModel)
+                aboutSection()
             }
         }
     }

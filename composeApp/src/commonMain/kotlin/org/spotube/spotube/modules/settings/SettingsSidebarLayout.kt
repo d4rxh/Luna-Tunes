@@ -65,6 +65,7 @@ import org.spotube.spotube.core.discovery.rememberLocalNetworkPermissionRequeste
 import org.spotube.spotube.core.navigation.NavigationCommands
 import org.spotube.spotube.modules.blacklist.BlacklistContent
 import org.spotube.spotube.modules.plugin.PluginScreenContent
+import org.spotube.spotube.modules.settings.sections.aboutSection
 import org.spotube.spotube.modules.settings.sections.appearanceSection
 import org.spotube.spotube.modules.settings.sections.cacheSection
 import org.spotube.spotube.modules.settings.sections.desktopSection
@@ -328,8 +329,10 @@ private fun SettingsTabContent(
                                     settingsViewModel = settingsViewModel,
                                     includeHeader = false)
 
-                            SettingsTab.About ->
+                            SettingsTab.About -> {
+                                aboutSection(includeHeader = false)
                                 updatesSection(settings, settingsViewModel, includeHeader = false)
+                            }
                         }
                     }
                 }

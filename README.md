@@ -5,7 +5,7 @@
 
   **A sleek Pitch-Black & Sky-Blue open-source music streaming client.**
   <br/>
-  Built with Kotlin Compose Multiplatform &amp; Rust, customized from [Spotube](https://github.com/team-spotube/spotube).
+  Kawai-inspired floating UI crafted with Kotlin Compose Multiplatform &amp; Rust.
 
   <br/>
 
@@ -17,29 +17,45 @@
 
 ---
 
-## ✨ What's New in LunaTunes
+## 📖 About LunaTunes
 
-- 🌑 **Luna Midnight Theme (Default):** Pitch-black OLED obsidian surfaces (`#030508` / `#070C14`) paired with glowing sky-blue accents (`#38BDF8`) and customizable sky-accent presets (*Sky Blue*, *Moon Ice*, *Electric Azure*, *Deep Cobalt*) right inside **Settings → Appearance → Themes**.
-- 💿 **Custom Jewel Moon-Disc Identity:** Custom launcher icons, adaptive Android icons, Material You monochrome moon-star emblem, status bar playback icon, and in-app **LunaTunes** wordmark.
-- 🎵 **Built-in Streaming & Synced Lyrics:** Powered by modular plugin architecture with built-in **NewPipe YouTube** audio streaming and **LRCLIB** real-time karaoke lyrics.
-- ⬇️ **Offline Downloads & Local Library:** Download tracks with metadata tags or browse local music folders directly from your phone or desktop.
-- 🤝 **Group Jam & LAN Remote:** Listen together in synced rooms or control playback across devices on your local network.
-- 🔒 **Ad-Free & Open Source:** Zero ads, zero tracking, zero subscriptions — libre software licensed under `AGPL-3.0`.
+**LunaTunes** is an ad-free, open-source cross-platform music streaming player (`com.d4rxh.lunatunes`) designed around a high-contrast **OLED Pitch-Black (`#000000`) & Electric Sky-Blue (`#38BDF8`)** aesthetic. Inspired by the clean floating layout of [Kawai](https://github.com/d4rxh/Kawai) and powered by the modular Kotlin Multiplatform + Rust core of Spotube, LunaTunes delivers fast native playback without ads, subscriptions, or telemetry.
+
+---
+
+## ✨ Key Features & UI Highlights
+
+- **Floating Pill Navigation & Mini-Player:** Centered dark capsule navigation bar where only the active tab expands into a glowing Sky-Blue pill, paired with a rounded floating mini-player and bottom progress strip.
+- **Kawai-Style Expanded Player:** Top atmospheric Sky-Blue glow, `20dp` rounded cover art, left-aligned bold track title & clickable artists next to the Heart toggle, centered `64dp` Sky-Blue circular Play/Pause FAB, and one-tap **Queue / Lyrics / Alternative Source** action pills.
+- **Home `"Jump back in"` Grid & Cards:** 2-column compact shortcut tiles for instant replay alongside crisp filter pills and borderless media cards with circular Sky-Blue Play buttons.
+- **3 Built-in Pitch-Black & Sky-Blue Themes:** Switch live between **Luna Spotify Black** (`builtin:luna`, Default), **Luna Deep Sky** (`builtin:luna-abyss`), and **Luna Moon Ice** (`builtin:luna-frost`) under **Settings → Appearance → Themes**.
+- **Built-In Streaming & Synced Lyrics:** Modular plugin engine with **NewPipe YouTube** audio streaming, **LRCLIB** real-time karaoke lyrics, and clean LunaTunes plugin manager branding.
+- **Offline Downloads & Local Library:** Save tracks locally with metadata tags or scan local device audio folders.
+- **Group Jam & LAN Remote:** Listen in sync with friends via Jam rooms or control playback across devices on the same Wi-Fi network.
+- **In-App About & Updates:** Built-in About section in Settings with live version/build details, release notes, source repository links, privacy policy, and open-source licensing.
 
 ---
 
 ## 📲 Download Android APK
 
-Grab the latest compiled universal APK (`com.d4rxh.lunatunes`) from GitHub:
+Get the latest signed universal Android APK directly from GitHub:
 
-- 👉 **[Download Latest APK from GitHub Releases](https://github.com/d4rxh/Luna-Tunes/releases/latest)**
-- ⚙️ Or download build artifacts directly from **[GitHub Actions](https://github.com/d4rxh/Luna-Tunes/actions/workflows/lunatunes-android.yml)**
+- 👉 **[Download Latest APK (GitHub Releases)](https://github.com/d4rxh/Luna-Tunes/releases/latest)**
+- ⚙️ **[CI Builds & Artifacts (GitHub Actions)](https://github.com/d4rxh/Luna-Tunes/actions/workflows/lunatunes-android.yml)**
 
 ---
 
-## 🎨 Theme & Customization
+## 🎨 Themes & Live Customization
 
-LunaTunes ships with **Luna Midnight (`builtin:luna`)** enabled by default in Dark mode. You can customize its parameters live from **Settings → Look & Feel → Themes**:
+Customize **LunaTunes** live without restarting under **Settings → Appearance → Themes**:
+
+| Built-in Theme | ID | Style |
+|---|---|---|
+| **Luna Spotify Black** *(Default)* | `builtin:luna` | Pure `#000000` OLED canvas + `#38BDF8` Sky Blue |
+| **Luna Deep Sky** | `builtin:luna-abyss` | Deep abyssal obsidian (`#020307`) + Electric Azure (`#0EA5E9`) |
+| **Luna Moon Ice** | `builtin:luna-frost` | Dark midnight slate (`#05070B`) + Moonlight Ice (`#7DD3FC`) |
+
+### Adjustable Parameters
 
 | Parameter | Options / Range | Default |
 |---|---|---|
@@ -52,10 +68,10 @@ LunaTunes ships with **Luna Midnight (`builtin:luna`)** enabled by default in Da
 ## 🛠️ Building from Source
 
 ### Prerequisites
-- **JDK 21** (Temurin recommended)
+- **JDK 21** (Eclipse Temurin recommended)
 - **Rust 1.99.1** (`rustup` + `cargo`, pinned for Gobley 0.3.7 compatibility)
-- **Android SDK** (for Android APKs)
-- **ComposeNativeWebview** published to `~/.m2/repository`:
+- **Android SDK** (for building Android APKs)
+- **ComposeNativeWebview** published to local Maven (`~/.m2/repository`):
   ```bash
   git clone https://github.com/KRTirtho/ComposeNativeWebview.git
   cd ComposeNativeWebview
@@ -67,16 +83,30 @@ LunaTunes ships with **Luna Midnight (`builtin:luna`)** enabled by default in Da
 ```bash
 ./gradlew :composeApp:assembleStableRelease
 ```
-*(Or `:composeApp:assembleStableDebug` for unsigned/debug local testing.)*
+*(Or `./gradlew :composeApp:assembleStableDebug` for local unsigned testing.)*
 
-### Run Theme & String Tests
+### Run Validation & Unit Tests
 ```bash
-./gradlew :composeApp:jvmTest --tests "*BuiltInThemesTest*" --tests "*ThemeSelectionTest*" --tests "*StringsXmlEscapesTest*" --tests "*ThemeRuntimeTest*"
+./gradlew :composeApp:jvmTest \
+  --tests "*BuiltInThemesTest*" \
+  --tests "*ThemeSelectionTest*" \
+  --tests "*StringsXmlEscapesTest*" \
+  --tests "*ThemeRuntimeTest*" \
+  --tests "*PluginBrandingTest*"
 ```
+
+---
+
+## 📚 Project Documentation
+
+- **[Privacy Policy](PRIVACY_POLICY.md)** — Local-first data handling and external plugin transparency
+- **[Contributing Guide](CONTRIBUTION.md)** — How to report bugs, suggest UI improvements, and submit pull requests
+- **[Code of Conduct](CODE_OF_CONDUCT.md)** — Community expectations and collaboration guidelines
+- **[License (AGPL-3.0)](LICENSE)** — Full copyleft license terms
 
 ---
 
 ## 📜 License & Attribution
 
-**LunaTunes** is free software licensed under the **GNU Affero General Public License v3.0 ([LICENSE](LICENSE))**.  
-Upstream project credit: [Spotube](https://github.com/team-spotube/spotube) by Kingkor Roy Tirtho and Spotube Contributors.
+**LunaTunes** is free, libre software licensed under the **GNU Affero General Public License v3.0 ([LICENSE](LICENSE))**.  
+UI layout inspired by **[Kawai](https://github.com/d4rxh/Kawai)**. Upstream Kotlin Multiplatform + Rust core originally created by **[Spotube](https://github.com/team-spotube/spotube)** (Kingkor Roy Tirtho and Spotube Contributors).

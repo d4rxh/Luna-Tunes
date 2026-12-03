@@ -127,12 +127,12 @@ jobs:
           tag_name: v${{ env.VERSION }}
           name: LunaTunes v${{ env.VERSION }}
           body: |
-            ## LunaTunes v${{ env.VERSION }} — Pitch-Black & Sky-Blue Edition
+            ## LunaTunes v${{ env.VERSION }} — Kawai Black & Sky-Blue Edition
 
-            - Custom **Luna Midnight** theme (`#030508` obsidian black + `#38BDF8` sky-blue accents)
-            - Custom LunaTunes moon-disc branding, launcher icons & wordmark
-            - Built-in NewPipe YouTube audio engine, LRCLIB synced lyrics, offline downloads & Group Jam
-            - Based on open-source [Spotube](https://github.com/team-spotube/spotube) (`AGPL-3.0`)
+            - Kawai-inspired **Pitch-Black (`#000000`) & Sky-Blue (`#38BDF8`)** UI with floating capsule navigation, rounded mini-player, `"Jump back in"` 2-column shortcuts & refreshed expanded player
+            - 3 built-in dark themes (**Luna Spotify Black**, **Luna Deep Sky**, **Luna Moon Ice**) + custom moon-disc icons & wordmark
+            - Clean **LunaTunes** branding across Plugins, Settings & in-app About section
+            - Built-in NewPipe YouTube audio engine, LRCLIB synced lyrics, offline downloads & Group Jam (`AGPL-3.0`)
           files: |
             LunaTunes-v${{ env.VERSION }}-android-universal.apk
           make_latest: true
