@@ -42,9 +42,49 @@ data class GitHubRepo(
 private val OFFICIAL_PLUGIN_OWNERS = setOf("KRTirtho", "team-spotube")
 private val VERIFIED_PLUGIN_OWNERS = setOf<String>()
 
+private val URL_REGEX = Regex("""https?://[^\s\)\]>]+""")
+private val SPOTUBE_TEAM_REGEX = Regex("""(?i)\b(?:team[-_\s]?spotube|spotube[-_\s]?team)\b""")
+private val SPOTUBE_WORD_REGEX = Regex("""(?i)spotube""")
+private val REPO_PREFIX_REGEX = Regex("""(?i)^(?:spotube[-_](?:plugin[-_])?|zipline[-_]plugin[-_])""")
+private val REPO_SUFFIX_REGEX = Regex("""(?i)[-_]spotube(?:[-_]plugin)?$""")
+
+/**
+ * Replaces visible upstream brand mentions with LunaTunes while preserving clickable URLs.
+ */
+internal fun String.cleanLunaTunesBranding(): String {
+    if (isBlank()) return this
+    val out = StringBuilder(length)
+    var cursor = 0
+    for (match in URL_REGEX.findAll(this)) {
+        out.append(replaceSpotubeMentions(substring(cursor, match.range.first)))
+        out.append(match.value)
+        cursor = match.range.last + 1
+    }
+    out.append(replaceSpotubeMentions(substring(cursor)))
+    return out.toString()
+}
+
+internal fun String.cleanPluginUrlDisplay(): String =
+    removePrefix("https://")
+        .removePrefix("http://")
+        .removePrefix("www.")
+        .replace(SPOTUBE_TEAM_REGEX, "lunatunes")
+        .replace(SPOTUBE_WORD_REGEX, "lunatunes")
+
+private fun replaceSpotubeMentions(segment: String): String =
+    segment
+        .replace(SPOTUBE_TEAM_REGEX, "LunaTunes Community")
+        .replace(SPOTUBE_WORD_REGEX, "LunaTunes")
+
 /** Human name for a plugin repo: `spotube-plugin-last-fm` → `Last Fm`. */
 val GitHubRepo.pluginDisplayName: String
-    get() = fullName.substringAfterLast('/').removePrefix("spotube-plugin-").kebabToTitleCase()
+    get() = fullName
+        .substringAfterLast('/')
+        .replace(REPO_PREFIX_REGEX, "")
+        .replace(REPO_SUFFIX_REGEX, "")
+        .ifBlank { fullName.substringAfterLast('/') }
+        .kebabToTitleCase()
+        .cleanLunaTunesBranding()
 
 val GitHubRepo.isOfficialPlugin: Boolean get() = owner.login in OFFICIAL_PLUGIN_OWNERS
 

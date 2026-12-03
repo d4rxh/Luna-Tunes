@@ -69,7 +69,7 @@ jobs:
       - name: Run theme & string validation tests
         run: |
           chmod +x gradlew
-          ./gradlew :composeApp:jvmTest --tests "*BuiltInThemesTest*" --tests "*ThemeSelectionTest*" --tests "*StringsXmlEscapesTest*" --tests "*ThemeRuntimeTest*"
+          ./gradlew :composeApp:jvmTest --tests "*BuiltInThemesTest*" --tests "*ThemeSelectionTest*" --tests "*StringsXmlEscapesTest*" --tests "*ThemeRuntimeTest*" --tests "*PluginBrandingTest*"
 
       - name: Configure Android signing keystore
         working-directory: composeApp

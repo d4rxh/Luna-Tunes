@@ -963,6 +963,7 @@
 
     <!-- Home -->
     <string name="home_title_browse">Browse</string>
+    <string name="home_jump_back_in">Jump back in</string>
 
     <!-- Lyrics -->
     <string name="lyrics_mode_synced">Synced</string>
@@ -1281,7 +1282,7 @@
     <string name="plugin_support_unavailable">This plugin hasn't shared any ways to support it yet.</string>
 
     <!-- Plugin discovery -->
-    <string name="plugin_discover_badge_official">Official</string>
+    <string name="plugin_discover_badge_official">Featured</string>
     <string name="plugin_discover_badge_verified">Verified</string>
     <string name="plugin_discover_stars_content_description">GitHub stars</string>
     <string name="plugin_discover_repository_content_description">GitHub repository URL</string>

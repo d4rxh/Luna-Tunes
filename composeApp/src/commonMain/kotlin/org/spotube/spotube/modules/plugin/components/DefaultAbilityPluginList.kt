@@ -84,6 +84,7 @@ import org.spotube.spotube.core.ui.component.HeaderDisplayMode
 import org.spotube.spotube.modules.plugin.AbilitySelection
 import org.spotube.spotube.modules.plugin.PluginAbility
 import org.spotube.spotube.modules.plugin.PluginEntry
+import org.spotube.spotube.modules.plugin.cleanLunaTunesBranding
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxArrowDown4
 import org.spotube.spotube.resources.iconsax.IconsaxDocumentText
@@ -140,7 +141,7 @@ internal fun PluginAbility.displayLabel(): String = when (this) {
 private fun PluginEntry.metadataLabel(): String = buildString {
     append(stringResource(Res.string.plugin_version_label, version))
     if (author.isNotBlank()) {
-        append(" · ").append(author)
+        append(" · ").append(author.cleanLunaTunesBranding())
     }
 }
 
@@ -192,7 +193,7 @@ private fun DefaultAbilityPluginRow(
             selection.plugins.forEach { plugin ->
                 add(
                     AdaptiveMenuItem(
-                        label = plugin.name,
+                        label = plugin.name.cleanLunaTunesBranding(),
                         subtitle = plugin.metadataLabel(),
                         leadingContent = {
                             Box(
@@ -373,7 +374,7 @@ private fun SelectedPluginChip(
             }
         }
         Text(
-            plugin?.name ?: stringResource(Res.string.plugin_selection_none),
+            plugin?.name?.cleanLunaTunesBranding() ?: stringResource(Res.string.plugin_selection_none),
             style = AppTheme.typography.labelLarge,
             fontWeight = if (plugin != null) FontWeight.Medium else FontWeight.Normal,
             color = if (plugin != null) AppTheme.colors.onSurface else AppTheme.colors.onSurfaceVariant,

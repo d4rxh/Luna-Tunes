@@ -36,16 +36,22 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import org.spotube.spotube.resources.iconsax.IconsaxColorSwatch
 import spotube.composeapp.generated.resources.settings_section_appearance
@@ -57,21 +63,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 import com.composeunstyled.currentWindowWidthBreakpoint
+import kotlinx.coroutines.launch
 import org.spotube.plugin_interfaces.plugin_apis.metadata.browse.MetadataBrowseGenre
 import org.spotube.plugin_interfaces.plugin_apis.metadata.browse.MetadataBrowseItem
 import org.spotube.plugin_interfaces.plugin_apis.metadata.browse.MetadataBrowseSection
 import org.spotube.spotube.PlatformType
+import org.spotube.spotube.core.audioplayer.AudioPlayerQueue
+import org.spotube.spotube.core.audioplayer.QueueEntry
 import org.spotube.spotube.core.ui.component.AlbumCard
 import org.spotube.spotube.core.ui.component.ApplicationMainBar
 import org.spotube.spotube.core.ui.component.LunaTunesBrandMark
@@ -95,11 +108,14 @@ import org.spotube.spotube.modules.support.LocalSupportPrompt
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxHeart2
 import org.spotube.spotube.resources.iconsax.IconsaxMirroringScreen
+import org.spotube.spotube.resources.iconsax.IconsaxMusic
+import org.spotube.spotube.resources.iconsax.IconsaxPlay
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import spotube.composeapp.generated.resources.Res
 import spotube.composeapp.generated.resources.support_button_label
 import spotube.composeapp.generated.resources.devices_title
+import spotube.composeapp.generated.resources.home_jump_back_in
 import spotube.composeapp.generated.resources.home_title_browse
 import spotube.composeapp.generated.resources.jam_screen_title
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -302,10 +318,9 @@ private fun HomeContent(
             }
 
             is HomeScreenState.Data -> {
-                if (state.featuredItems.isNotEmpty()) {
-                    item {
-                        FeaturedCarousel(items = state.featuredItems)
-                    }
+                val currentSections = state.selectedGenreId?.let { state.browseSections[it] }
+                val shortcutItems = remember(state.featuredItems, currentSections) {
+                    buildJumpBackInShortcuts(state.featuredItems, currentSections)
                 }
 
                 if (state.genres.isNotEmpty()) {
@@ -318,7 +333,17 @@ private fun HomeContent(
                     }
                 }
 
-                val currentSections = state.selectedGenreId?.let { state.browseSections[it] }
+                if (shortcutItems.isNotEmpty()) {
+                    item {
+                        JumpBackInGrid(items = shortcutItems)
+                    }
+                }
+
+                if (state.featuredItems.isNotEmpty()) {
+                    item {
+                        FeaturedCarousel(items = state.featuredItems)
+                    }
+                }
 
                 if (currentSections == null) {
                     item {
@@ -460,7 +485,7 @@ private fun GenreTabs(
                     .background(if (selected) AppTheme.colors.primary else AppTheme.colors.surfaceContainerHigh)
                     .border(
                         width = 1.dp,
-                        color = if (selected) AppTheme.colors.primary else AppTheme.colors.outline,
+                        color = if (selected) AppTheme.colors.primary else AppTheme.colors.outline.copy(alpha = 0.55f),
                         shape = CircleShape,
                     )
                     .clickable { onGenreSelected(genre.id) }
@@ -474,6 +499,155 @@ private fun GenreTabs(
                     ),
                     color = if (selected) AppTheme.colors.onPrimary else AppTheme.colors.onSurface,
                 )
+            }
+        }
+    }
+}
+
+private data class JumpBackShortcut(
+    val id: String,
+    val title: String,
+    val imageUrl: String?,
+    val browseItem: MetadataBrowseItem,
+)
+
+private fun buildJumpBackInShortcuts(
+    featuredItems: List<MetadataBrowseItem>,
+    sections: List<MetadataBrowseSection>?,
+    maxCount: Int = 6,
+): List<JumpBackShortcut> {
+    val combined = featuredItems + sections.orEmpty().flatMap { it.items }
+    val seenIds = HashSet<String>()
+    val out = ArrayList<JumpBackShortcut>(maxCount)
+    for (item in combined) {
+        val shortcut = when (item) {
+            is MetadataBrowseItem.Playlist -> JumpBackShortcut(
+                id = "playlist:${item.data.id}",
+                title = item.data.title,
+                imageUrl = item.data.thumbnails.firstOrNull()?.url,
+                browseItem = item,
+            )
+            is MetadataBrowseItem.Album -> JumpBackShortcut(
+                id = "album:${item.data.id}",
+                title = item.data.title,
+                imageUrl = item.data.thumbnails.firstOrNull()?.url,
+                browseItem = item,
+            )
+            is MetadataBrowseItem.Track -> JumpBackShortcut(
+                id = "track:${item.data.id}",
+                title = item.data.title,
+                imageUrl = (item.data.album?.thumbnails ?: item.data.thumbnails)?.firstOrNull()?.url,
+                browseItem = item,
+            )
+            else -> null
+        } ?: continue
+        if (seenIds.add(shortcut.id)) {
+            out.add(shortcut)
+            if (out.size >= maxCount) break
+        }
+    }
+    return out
+}
+
+@Composable
+private fun JumpBackInGrid(
+    items: List<JumpBackShortcut>,
+    modifier: Modifier = Modifier,
+    navigationCommands: NavigationCommands = koinInject(),
+    audioPlayerQueue: AudioPlayerQueue = koinInject(),
+) {
+    val scope = rememberCoroutineScope()
+    val colors = AppTheme.colors
+    val header = AppComponents.slot(ScreensSlots.SectionHeader)[AppState.Default]
+    val rows = remember(items) { items.chunked(2) }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = header.horizontalPadding),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            text = stringResource(Res.string.home_jump_back_in),
+            style = header.titleStyle.copy(fontWeight = FontWeight.Bold),
+            color = colors.onSurface,
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            rows.forEach { pair ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    pair.forEach { shortcut ->
+                        val shape = RoundedCornerShape(10.dp)
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(56.dp)
+                                .clip(shape)
+                                .background(colors.surfaceContainerHigh)
+                                .border(1.dp, colors.outline.copy(alpha = 0.45f), shape)
+                                .clickable {
+                                    when (val item = shortcut.browseItem) {
+                                        is MetadataBrowseItem.Playlist ->
+                                            navigationCommands.navigateTo(Routes.Playlist(item.data.id))
+                                        is MetadataBrowseItem.Album ->
+                                            navigationCommands.navigateTo(Routes.Album(item.data.id))
+                                        is MetadataBrowseItem.Track -> scope.launch {
+                                            audioPlayerQueue.load(
+                                                entries = listOf(QueueEntry.StreamingTrack(item.data, "")),
+                                                autoPlay = true,
+                                                startPosition = 0,
+                                                collectionEntry = null,
+                                            )
+                                        }
+                                        else -> Unit
+                                    }
+                                },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(56.dp)
+                                    .background(colors.surfaceContainer),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (!shortcut.imageUrl.isNullOrBlank()) {
+                                    AsyncImage(
+                                        model = shortcut.imageUrl,
+                                        contentDescription = shortcut.title,
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentScale = ContentScale.Crop,
+                                    )
+                                } else {
+                                    AppIcon(
+                                        imageVector = Iconsax.IconsaxMusic,
+                                        contentDescription = null,
+                                        size = 20.dp,
+                                        tint = colors.primary,
+                                    )
+                                }
+                            }
+                            Text(
+                                text = shortcut.title,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(horizontal = 10.dp),
+                                style = AppTheme.typography.labelLarge.copy(
+                                    fontSize = 13.sp,
+                                    lineHeight = 16.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                                color = colors.onSurface,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    if (pair.size == 1) {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+                }
             }
         }
     }

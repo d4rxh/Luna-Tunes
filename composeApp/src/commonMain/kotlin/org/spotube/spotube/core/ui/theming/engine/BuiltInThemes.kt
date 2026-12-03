@@ -1063,10 +1063,10 @@ internal fun lunaThemeJson(
     "mediaCard": {
       "variants": {
         "root": {
-          "base": { "background": "{vars.surface}", "shape": "{vars.rLg}", "borderWidth": 1, "borderColor": "{vars.border}" },
+          "base": { "background": "{vars.none}", "shape": "{vars.rLg}", "borderWidth": 0, "borderColor": "{vars.none}" },
           "states": {
-            "hovered": { "highlightBackground": ["gradient", "{vars.wash}", "{vars.wash}"], "borderColor": "{vars.primary}", "shadowElevation": 0, "innerGlowColor": "{vars.none}" },
-            "pressed": { "highlightBackground": ["gradient", "{vars.wash}", "{vars.wash}"], "borderColor": "{vars.primary}", "shadowElevation": 0, "innerGlowColor": "{vars.none}", "scale": 0.98 },
+            "hovered": { "highlightBackground": ["gradient", "{vars.wash}", "{vars.wash}"], "borderWidth": 1, "borderColor": "{vars.primary}", "shadowElevation": 0, "innerGlowColor": "{vars.none}" },
+            "pressed": { "highlightBackground": ["gradient", "{vars.wash}", "{vars.wash}"], "borderWidth": 1, "borderColor": "{vars.primary}", "shadowElevation": 0, "innerGlowColor": "{vars.none}", "scale": 0.98 },
             "focused": { "highlightBackground": ["gradient", "{vars.wash}", "{vars.wash}"], "borderColor": "{vars.ring}", "borderWidth": 2, "shadowElevation": 0, "innerGlowColor": "{vars.none}" },
             "error":   { "background": ["alpha", "{vars.destructive}", 0.14] }
           }

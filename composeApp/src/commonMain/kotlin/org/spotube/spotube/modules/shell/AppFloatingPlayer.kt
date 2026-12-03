@@ -28,6 +28,7 @@ import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,9 +53,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import org.spotube.spotube.core.audioplayer.AudioPlayerQueue
 import org.spotube.spotube.modules.saved_tracks.SavedTracksViewModel
@@ -74,8 +79,8 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import org.spotube.spotube.core.audioplayer.AudioPlayerInterface
 
-internal val FloatingPlayerContentHeight = 64.dp
-internal val FloatingPlayerBottomBleed = 16.dp
+internal val FloatingPlayerContentHeight = 68.dp
+internal val FloatingPlayerBottomBleed = 0.dp
 
 // The floating player on small screens that appears above the floating AppBottombar
 //
@@ -139,31 +144,27 @@ internal fun FloatingPlayerContent(
     val root = AppComponents.slot(AppSlots.FloatingPlayerRoot)[AppState.Default]
     val art = AppComponents.slot(AppSlots.FloatingPlayerArtwork)[AppState.Default]
     val info = AppComponents.slot(AppSlots.FloatingPlayerInfo)[AppState.Default]
+    val colors = AppTheme.colors
+    val isDark = colors.background.luminance() < 0.5f
+    val cardShape = RoundedCornerShape(16.dp)
+    val cardBackground = if (isDark) Color(0xF50B111B) else colors.surfaceContainerHigh
+    val cardBorder = colors.primary.copy(alpha = if (isDark) 0.28f else 0.20f)
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(FloatingPlayerContentHeight + FloatingPlayerBottomBleed)
-            .padding(horizontal = root.horizontalMargin)
-            .millenniumSurface(
-                background = root.background,
-                shape = root.shape,
-                borderColor = root.borderColor,
-                borderWidth = root.borderWidth,
-                shadowElevation = root.shadowElevation,
-            )
+            .height(FloatingPlayerContentHeight)
+            .padding(start = root.horizontalMargin, end = root.horizontalMargin, bottom = 6.dp)
+            .clip(cardShape)
+            .background(cardBackground)
+            .border(1.dp, cardBorder, cardShape)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                // Only the surface extends beneath the navigation bar, not the controls.
-                .padding(bottom = FloatingPlayerBottomBleed)
-        ) {
+        Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .padding(root.contentPadding),
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -173,9 +174,9 @@ internal fun FloatingPlayerContent(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(art.size)
+                            .size(42.dp)
                             .then(albumArtModifier)
-                            .clip(art.shape)
+                            .clip(RoundedCornerShape(10.dp))
                             .background(art.background),
                         contentAlignment = Alignment.Center
                     ) {
@@ -188,19 +189,21 @@ internal fun FloatingPlayerContent(
                         )
                         else AppIcon(
                             Iconsax.IconsaxMusic, contentDescription = null,
-                            tint = art.placeholderTint, modifier = Modifier.size(art.placeholderSize)
+                            tint = colors.primary, modifier = Modifier.size(18.dp)
                         )
                     }
-                    Column(modifier = Modifier.padding(start = art.spacing)) {
+                    Column(modifier = Modifier.padding(start = 10.dp, end = 6.dp)) {
                         Text(
                             text = if (playerUiState.queue.isEmpty()) stringResource(Res.string.player_nothing_playing) else playerUiState.title,
-                            style = info.titleStyle,
+                            style = info.titleStyle.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
+                            color = colors.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         if (playerUiState.queue.isNotEmpty()) Text(
                             text = playerUiState.artists,
-                            style = info.subtitleStyle,
+                            style = info.subtitleStyle.copy(fontSize = 12.sp),
+                            color = colors.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -209,14 +212,14 @@ internal fun FloatingPlayerContent(
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     heartButton()
-                    Spacer(modifier = Modifier.size(root.controlsSpacing))
+                    Spacer(modifier = Modifier.size(6.dp))
                     val canControl = playerUiState.queue.isNotEmpty()
                     Box(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
                             .background(
-                                if (canControl) AppTheme.colors.primary else AppTheme.colors.surfaceVariant
+                                if (canControl) colors.primary else colors.surfaceVariant
                             )
                             .clickable(enabled = canControl, onClick = onPlayPause),
                         contentAlignment = Alignment.Center,
@@ -225,7 +228,7 @@ internal fun FloatingPlayerContent(
                             if (playerUiState.isPlaying) Iconsax.IconsaxPause else Iconsax.IconsaxPlay,
                             contentDescription = stringResource(if (playerUiState.isPlaying) Res.string.player_pause_content_description else Res.string.player_play_content_description),
                             size = 18.dp,
-                            tint = if (canControl) AppTheme.colors.onPrimary else AppTheme.colors.onSurfaceVariant,
+                            tint = if (canControl) colors.onPrimary else colors.onSurfaceVariant,
                         )
                     }
                 }
@@ -234,7 +237,6 @@ internal fun FloatingPlayerContent(
                 progress = playerUiState.progress,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 10.dp)
                     .height(2.5.dp)
             )
         }

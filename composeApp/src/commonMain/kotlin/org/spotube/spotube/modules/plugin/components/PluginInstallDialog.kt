@@ -53,6 +53,8 @@ import org.spotube.spotube.core.ui.component.AdaptiveDialogBottomSheet
 import org.spotube.spotube.core.ui.theming.AppTheme
 import org.spotube.spotube.modules.plugin.GitHubRelease
 import org.spotube.spotube.modules.plugin.GitHubRepo
+import org.spotube.spotube.modules.plugin.cleanLunaTunesBranding
+import org.spotube.spotube.modules.plugin.pluginDisplayName
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxArrowDown4
 import org.jetbrains.compose.resources.stringResource
@@ -117,14 +119,20 @@ fun PluginInstallDialog(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            repo.fullName,
+                            repo.pluginDisplayName,
                             style = AppTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
+                        Text(
+                            repo.owner.login.cleanLunaTunesBranding(),
+                            style = AppTheme.typography.labelMedium,
+                            color = AppTheme.colors.primary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis)
                         if (!repo.description.isNullOrBlank()) {
                             Text(
-                                repo.description,
+                                repo.description.cleanLunaTunesBranding(),
                                 style = AppTheme.typography.bodySmall,
                                 color = AppTheme.colors.onSurfaceVariant,
                                 maxLines = 2,
@@ -198,7 +206,7 @@ fun PluginInstallDialog(
                                     .verticalScroll(rememberScrollState())
                                     .padding(12.dp)) {
                                 Text(
-                                    release.body,
+                                    release.body.cleanLunaTunesBranding(),
                                     style = AppTheme.typography.bodySmall,
                                     color = AppTheme.colors.onSurfaceVariant)
                             }

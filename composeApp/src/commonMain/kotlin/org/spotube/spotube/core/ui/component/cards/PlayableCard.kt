@@ -172,9 +172,10 @@ fun PlayableCard(
                                 onPlay?.let {
                                     Box(
                                         modifier = Modifier
-                                            .size(40.dp)
+                                            .size(38.dp)
                                             .clip(CircleShape)
                                             .background(AppTheme.colors.primary)
+                                            .border(1.5.dp, AppTheme.colors.background.copy(alpha = 0.65f), CircleShape)
                                             .clickable(enabled = !playLoading, onClick = onPlay),
                                         contentAlignment = Alignment.Center,
                                     ) {
@@ -189,7 +190,7 @@ fun PlayableCard(
                                                     Res.string.player_play_content_description
                                                 }
                                             ),
-                                            size = 18.dp,
+                                            size = 17.dp,
                                             tint = AppTheme.colors.onPrimary,
                                         )
                                     }

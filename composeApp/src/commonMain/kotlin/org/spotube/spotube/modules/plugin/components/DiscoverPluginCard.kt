@@ -43,6 +43,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.composeunstyled.Text
 import org.jetbrains.compose.resources.stringResource
+import org.spotube.spotube.modules.plugin.cleanLunaTunesBranding
 import org.spotube.millennium.composables.MillenniumButton
 import org.spotube.millennium.composables.MillenniumButtonStyle
 import org.spotube.spotube.core.ui.theming.AppIcon
@@ -123,13 +124,13 @@ internal fun DiscoverPluginCard(
                             icon = Iconsax.IconsaxCheckCircle)
                     }
                 }
-                MetaLabel(repo.owner.login, icon = Iconsax.User)
+                MetaLabel(repo.owner.login.cleanLunaTunesBranding(), icon = Iconsax.User)
             }
         }
 
         if (!repo.description.isNullOrBlank()) {
             Text(
-                repo.description,
+                repo.description.cleanLunaTunesBranding(),
                 style = AppTheme.typography.bodySmall,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 2,

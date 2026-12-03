@@ -63,6 +63,7 @@ import org.spotube.spotube.resources.iconsax.IconsaxUserRemove
 import spotube.composeapp.generated.resources.plugin_action_more
 import org.spotube.spotube.core.ui.theming.AppTheme
 import org.spotube.spotube.modules.plugin.PluginListItem
+import org.spotube.spotube.modules.plugin.cleanLunaTunesBranding
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxBox
 import org.spotube.spotube.resources.iconsax.IconsaxTrash
@@ -121,7 +122,7 @@ internal fun PluginCard(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
-                plugin.name,
+                plugin.name.cleanLunaTunesBranding(),
                 style = AppTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.onSurface,
@@ -178,7 +179,7 @@ private fun PluginRowMeta(item: PluginListItem) {
         }
         if (plugin.author.isNotBlank()) {
             Text(
-                "· ${plugin.author}",
+                "· ${plugin.author.cleanLunaTunesBranding()}",
                 modifier = Modifier.weight(1f, fill = false),
                 style = AppTheme.typography.labelMedium,
                 color = AppTheme.colors.onSurfaceVariant,

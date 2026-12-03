@@ -38,6 +38,7 @@ import org.spotube.spotube.modules.plugin.PluginCapability
 import org.spotube.spotube.modules.plugin.PluginEntry
 import org.spotube.spotube.modules.plugin.CookieDomainPermission
 import org.spotube.spotube.modules.plugin.PluginPermissionsSummary
+import org.spotube.spotube.modules.plugin.cleanLunaTunesBranding
 import org.spotube.spotube.resources.iconsax.Iconsax
 import org.spotube.spotube.resources.iconsax.IconsaxCheckCircle
 import org.spotube.spotube.resources.iconsax.IconsaxEye
@@ -109,13 +110,13 @@ fun PluginPermissionDialog(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
-                            pluginInfo.name,
+                            pluginInfo.name.cleanLunaTunesBranding(),
                             style = AppTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            PluginPill(pluginInfo.author, icon = Iconsax.User)
+                            PluginPill(pluginInfo.author.cleanLunaTunesBranding(), icon = Iconsax.User)
                             PluginPill(
                                 stringResource(Res.string.plugin_version_label, pluginInfo.version),
                                 tint = AppTheme.colors.primary)
@@ -124,7 +125,7 @@ fun PluginPermissionDialog(
                 }
                 if (pluginInfo.description.isNotBlank()) {
                     Text(
-                        pluginInfo.description,
+                        pluginInfo.description.cleanLunaTunesBranding(),
                         modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp),
                         style = AppTheme.typography.bodySmall,
                         color = AppTheme.colors.onSurfaceVariant,

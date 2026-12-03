@@ -670,13 +670,13 @@ private fun PluginInfoDialog(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
-                            plugin.name,
+                            plugin.name.cleanLunaTunesBranding(),
                             style = AppTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            PluginPill(plugin.author, icon = Iconsax.User)
+                            PluginPill(plugin.author.cleanLunaTunesBranding(), icon = Iconsax.User)
                             PluginPill(
                                 stringResource(Res.string.plugin_version_label, plugin.version),
                                 tint = AppTheme.colors.primary)
@@ -685,14 +685,14 @@ private fun PluginInfoDialog(
                 }
                 if (plugin.description.isNotBlank()) {
                     Text(
-                        plugin.description,
+                        plugin.description.cleanLunaTunesBranding(),
                         modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp),
                         style = AppTheme.typography.bodySmall,
                         color = AppTheme.colors.onSurfaceVariant)
                 }
             }
 
-            PluginSupportSection(supportText = supportText, isLoading = isLoadingSupport)
+            PluginSupportSection(supportText = supportText?.cleanLunaTunesBranding(), isLoading = isLoadingSupport)
 
             PluginPanel {
                 Column(
@@ -718,15 +718,15 @@ private fun PluginInfoDialog(
                             plugin.abilities.map { ability -> ability.displayLabel() })
                     }
                     if (plugin.repository.isNotBlank()) {
-                        ClickableDetailRow(label = stringResource(Res.string.plugin_info_repository), value = plugin.repository) {
+                        ClickableDetailRow(label = stringResource(Res.string.plugin_info_repository), value = plugin.repository.cleanPluginUrlDisplay()) {
                             openUrlInBrowser(plugin.repository)
                         }
                     }
                     if (plugin.contact.isNotBlank()) {
-                        DetailRow(stringResource(Res.string.plugin_info_contact), plugin.contact)
+                        DetailRow(stringResource(Res.string.plugin_info_contact), plugin.contact.cleanLunaTunesBranding())
                     }
                     if (plugin.bugs.isNotBlank()) {
-                        ClickableDetailRow(label = stringResource(Res.string.plugin_info_report_bugs), value = plugin.bugs) {
+                        ClickableDetailRow(label = stringResource(Res.string.plugin_info_report_bugs), value = plugin.bugs.cleanPluginUrlDisplay()) {
                             openUrlInBrowser(plugin.bugs)
                         }
                     }
