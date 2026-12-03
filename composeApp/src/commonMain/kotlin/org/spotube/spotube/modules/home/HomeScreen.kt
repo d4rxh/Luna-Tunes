@@ -263,6 +263,15 @@ private fun HomeContent(
     val contentPadding = remember(shellBottomInset, screen) {
         PaddingValues(top = screen.topPadding, bottom = screen.bottomPadding + shellBottomInset)
     }
+    val dataState = state as? HomeScreenState.Data
+    val currentSections = dataState?.selectedGenreId?.let { dataState.browseSections[it] }
+    val shortcutItems = remember(dataState?.featuredItems, currentSections) {
+        if (dataState != null) {
+            buildJumpBackInShortcuts(dataState.featuredItems, currentSections)
+        } else {
+            emptyList()
+        }
+    }
 
     LazyColumn(
         state = listState,
@@ -318,11 +327,6 @@ private fun HomeContent(
             }
 
             is HomeScreenState.Data -> {
-                val currentSections = state.selectedGenreId?.let { state.browseSections[it] }
-                val shortcutItems = remember(state.featuredItems, currentSections) {
-                    buildJumpBackInShortcuts(state.featuredItems, currentSections)
-                }
-
                 if (state.genres.isNotEmpty()) {
                     item {
                         GenreTabs(
