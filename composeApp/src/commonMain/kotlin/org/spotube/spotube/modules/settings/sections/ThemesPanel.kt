@@ -93,6 +93,7 @@ import org.spotube.spotube.resources.iconsax.IconsaxInformation
 import org.spotube.spotube.core.ui.theming.AppTheme
 import org.spotube.spotube.core.ui.theming.isLightAppearance
 import org.spotube.spotube.modules.plugin.components.PluginIconWell
+import org.spotube.spotube.core.ui.theming.engine.BuiltInThemes
 import org.spotube.spotube.core.ui.theming.engine.ThemeInstallKind
 import org.spotube.spotube.modules.settings.PendingThemeUi
 import org.spotube.spotube.modules.settings.ThemeCardUi
@@ -164,12 +165,6 @@ internal fun ThemesPanel() {
                 )
             }
         }
-        ThemeDiscoverSection(
-            state = state.discover,
-            onOpen = viewModel::openRepo,
-            onRetry = viewModel::retryDiscover,
-            onLoadMore = viewModel::loadMoreDiscover,
-        )
     }
 
     ThemeReleasesDialog(state.discover, onInstall = viewModel::installAsset, onDismiss = viewModel::closeRepo)
@@ -267,7 +262,21 @@ private fun ThemeLogo(card: ThemeCardUi, modifier: Modifier = Modifier.fillMaxSi
     val logo = card.logo
     when {
         logo != null -> Image(logo, contentDescription = card.displayName(), contentScale = ContentScale.Crop, modifier = modifier)
-        card.isLuna -> Image(painterResource(Res.drawable.spotube_logo), contentDescription = card.displayName(), contentScale = ContentScale.Crop, modifier = modifier.clip(RoundedCornerShape(8.dp)))
+        card.isLuna -> Box(
+            modifier
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFF030508))
+                .border(1.5.dp, card.swatchColor?.let(::parseSwatch) ?: AppTheme.colors.primary, RoundedCornerShape(8.dp))
+                .padding(5.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painterResource(Res.drawable.spotube_logo),
+                contentDescription = card.displayName(),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().clip(CircleShape),
+            )
+        }
         card.isModern -> Box(modifier.padding(10.dp).clip(RoundedCornerShape(5.dp)).background(AppTheme.colors.onSurface))
         card.swatchColor != null -> Box(modifier.padding(8.dp).clip(CircleShape).background(parseSwatch(card.swatchColor)))
         else -> AppIcon(Iconsax.IconsaxMagic, contentDescription = null, tint = AppTheme.colors.primary)
@@ -276,7 +285,9 @@ private fun ThemeLogo(card: ThemeCardUi, modifier: Modifier = Modifier.fillMaxSi
 
 @Composable
 private fun ThemeCardUi.displayName(): String = when {
-    isLuna -> stringResource(Res.string.settings_theme_luna_name)
+    id == BuiltInThemes.LUNA_ID -> stringResource(Res.string.settings_theme_luna_name)
+    id == BuiltInThemes.LUNA_ABYSS_ID -> stringResource(Res.string.settings_theme_luna_abyss_name)
+    id == BuiltInThemes.LUNA_FROST_ID -> stringResource(Res.string.settings_theme_luna_frost_name)
     isModern -> stringResource(Res.string.settings_theme_modern_name)
     isMillennium -> stringResource(Res.string.settings_theme_millennium_name)
     else -> name
@@ -405,7 +416,9 @@ private fun ThemeDetailsDialog(
                 ThemeHeader(card)
                 Text(
                     card.description ?: when {
-                        card.isLuna -> stringResource(Res.string.settings_theme_luna_description)
+                        card.id == BuiltInThemes.LUNA_ID -> stringResource(Res.string.settings_theme_luna_description)
+                        card.id == BuiltInThemes.LUNA_ABYSS_ID -> stringResource(Res.string.settings_theme_luna_abyss_description)
+                        card.id == BuiltInThemes.LUNA_FROST_ID -> stringResource(Res.string.settings_theme_luna_frost_description)
                         card.isModern -> stringResource(Res.string.settings_theme_modern_description)
                         card.isBuiltin -> stringResource(Res.string.settings_theme_builtin_description)
                         else -> ""

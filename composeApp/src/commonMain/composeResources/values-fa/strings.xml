@@ -160,11 +160,11 @@
     <string name="settings_preview_secondary">ثانویه</string>
 
     <string name="settings_palette_title">پالت</string>
-    <string name="settings_palette_subtitle_current">پالت رنگ تأکیدی Millennium. فعلی: %1$s</string>
+    <string name="settings_palette_subtitle_current">پالت رنگ تأکیدی Luna Classic. فعلی: %1$s</string>
     <string name="settings_palette_dialog_title">پالت</string>
-    <string name="settings_palette_dialog_description">یک پالت رنگ تأکیدی Millennium انتخاب کنید و پیش‌نمایش آن را در حالت روشن و تیره ببینید.</string>
+    <string name="settings_palette_dialog_description">یک پالت رنگ تأکیدی Luna Classic انتخاب کنید و پیش‌نمایش آن را در حالت روشن و تیره ببینید.</string>
     <string name="settings_palette_label">پالت</string>
-    <string name="settings_appearance_subtitle_palette">پالت Millennium و رنگ تأکیدی. فعلی: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">پالت Luna Classic و رنگ تأکیدی. فعلی: %1$s</string>
     <string name="settings_palette_blue">آبی</string>
     <string name="settings_palette_orange">نارنجی</string>
     <string name="settings_palette_lime">لیمویی</string>

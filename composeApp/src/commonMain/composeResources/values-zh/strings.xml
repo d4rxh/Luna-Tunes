@@ -158,11 +158,11 @@
     <string name="settings_preview_secondary">次要</string>
 
     <string name="settings_palette_title">配色</string>
-    <string name="settings_palette_subtitle_current">Millennium 强调配色。当前：%1$s</string>
+    <string name="settings_palette_subtitle_current">Luna Classic 强调配色。当前：%1$s</string>
     <string name="settings_palette_dialog_title">配色</string>
-    <string name="settings_palette_dialog_description">选择一种 Millennium 强调配色，并在浅色和深色下预览。</string>
+    <string name="settings_palette_dialog_description">选择一种 Luna Classic 强调配色，并在浅色和深色下预览。</string>
     <string name="settings_palette_label">配色</string>
-    <string name="settings_appearance_subtitle_palette">Millennium 配色和强调色。当前：%1$s</string>
+    <string name="settings_appearance_subtitle_palette">Luna Classic 配色和强调色。当前：%1$s</string>
     <string name="settings_palette_blue">蓝色</string>
     <string name="settings_palette_orange">橙色</string>
     <string name="settings_palette_lime">青柠</string>

@@ -158,11 +158,11 @@
     <string name="settings_preview_secondary">Sekunder</string>
 
     <string name="settings_palette_title">Palet</string>
-    <string name="settings_palette_subtitle_current">Palet aksen Millennium. Saat ini: %1$s</string>
+    <string name="settings_palette_subtitle_current">Palet aksen Luna Classic. Saat ini: %1$s</string>
     <string name="settings_palette_dialog_title">Palet</string>
-    <string name="settings_palette_dialog_description">Pilih palet aksen Millennium dan pratinjau dalam mode terang dan gelap.</string>
+    <string name="settings_palette_dialog_description">Pilih palet aksen Luna Classic dan pratinjau dalam mode terang dan gelap.</string>
     <string name="settings_palette_label">Palet</string>
-    <string name="settings_appearance_subtitle_palette">Palet dan aksen Millennium. Saat ini: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Palet dan aksen Luna Classic. Saat ini: %1$s</string>
     <string name="settings_palette_blue">Biru</string>
     <string name="settings_palette_orange">Jingga</string>
     <string name="settings_palette_lime">Hijau Limau</string>

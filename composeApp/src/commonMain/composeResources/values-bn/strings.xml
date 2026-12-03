@@ -160,11 +160,11 @@
     <string name="settings_preview_secondary">সেকেন্ডারি</string>
 
     <string name="settings_palette_title">প্যালেট</string>
-    <string name="settings_palette_subtitle_current">Millennium অ্যাকসেন্ট প্যালেট। বর্তমান: %1$s</string>
+    <string name="settings_palette_subtitle_current">Luna Classic অ্যাকসেন্ট প্যালেট। বর্তমান: %1$s</string>
     <string name="settings_palette_dialog_title">প্যালেট</string>
-    <string name="settings_palette_dialog_description">একটি Millennium অ্যাকসেন্ট প্যালেট বেছে নিন এবং লাইট ও ডার্কে প্রিভিউ দেখুন।</string>
+    <string name="settings_palette_dialog_description">একটি Luna Classic অ্যাকসেন্ট প্যালেট বেছে নিন এবং লাইট ও ডার্কে প্রিভিউ দেখুন।</string>
     <string name="settings_palette_label">প্যালেট</string>
-    <string name="settings_appearance_subtitle_palette">Millennium প্যালেট ও অ্যাকসেন্ট। বর্তমান: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Luna Classic প্যালেট ও অ্যাকসেন্ট। বর্তমান: %1$s</string>
     <string name="settings_palette_blue">নীল</string>
     <string name="settings_palette_orange">কমলা</string>
     <string name="settings_palette_lime">লাইম</string>

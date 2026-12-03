@@ -158,11 +158,11 @@
     <string name="settings_preview_secondary">セカンダリ</string>
 
     <string name="settings_palette_title">パレット</string>
-    <string name="settings_palette_subtitle_current">Millenniumアクセントパレット。現在: %1$s</string>
+    <string name="settings_palette_subtitle_current">Luna Classicアクセントパレット。現在: %1$s</string>
     <string name="settings_palette_dialog_title">パレット</string>
-    <string name="settings_palette_dialog_description">Millenniumアクセントパレットを選び、ライトとダークでプレビューできます。</string>
+    <string name="settings_palette_dialog_description">Luna Classicアクセントパレットを選び、ライトとダークでプレビューできます。</string>
     <string name="settings_palette_label">パレット</string>
-    <string name="settings_appearance_subtitle_palette">Millenniumパレットとアクセント。現在: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Luna Classicパレットとアクセント。現在: %1$s</string>
     <string name="settings_palette_blue">ブルー</string>
     <string name="settings_palette_orange">オレンジ</string>
     <string name="settings_palette_lime">ライム</string>

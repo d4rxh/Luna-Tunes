@@ -164,11 +164,11 @@
     <string name="settings_preview_secondary">Вторичная</string>
 
     <string name="settings_palette_title">Палитра</string>
-    <string name="settings_palette_subtitle_current">Акцентная палитра Millennium. Сейчас: %1$s</string>
+    <string name="settings_palette_subtitle_current">Акцентная палитра Luna Classic. Сейчас: %1$s</string>
     <string name="settings_palette_dialog_title">Палитра</string>
-    <string name="settings_palette_dialog_description">Выберите акцентную палитру Millennium и посмотрите её в светлой и тёмной темах.</string>
+    <string name="settings_palette_dialog_description">Выберите акцентную палитру Luna Classic и посмотрите её в светлой и тёмной темах.</string>
     <string name="settings_palette_label">Палитра</string>
-    <string name="settings_appearance_subtitle_palette">Палитра Millennium и акцент. Сейчас: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Палитра Luna Classic и акцент. Сейчас: %1$s</string>
     <string name="settings_palette_blue">Синяя</string>
     <string name="settings_palette_orange">Оранжевая</string>
     <string name="settings_palette_lime">Лаймовая</string>

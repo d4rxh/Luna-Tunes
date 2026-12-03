@@ -28,6 +28,7 @@ import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +39,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import org.spotube.spotube.core.ui.theming.AppTheme
 
 import org.spotube.spotube.core.ui.theming.engine.AppComponents
 import org.spotube.spotube.core.ui.theming.engine.AppSlots
@@ -156,16 +159,10 @@ internal fun FloatingPlayerContent(
                 // Only the surface extends beneath the navigation bar, not the controls.
                 .padding(bottom = FloatingPlayerBottomBleed)
         ) {
-            MillenniumProgress(
-                progress = playerUiState.progress,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(root.progressHeight)
-            )
-            Spacer(modifier = Modifier.height(root.progressSpacing))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .weight(1f)
                     .padding(root.contentPadding),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -213,18 +210,33 @@ internal fun FloatingPlayerContent(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     heartButton()
                     Spacer(modifier = Modifier.size(root.controlsSpacing))
-                    MillenniumIconButton(
-                        onClick = onPlayPause,
-                        enabled = playerUiState.queue.isNotEmpty(),
-                        style = MillenniumIconButtonStyle.Secondary
+                    val canControl = playerUiState.queue.isNotEmpty()
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (canControl) AppTheme.colors.primary else AppTheme.colors.surfaceVariant
+                            )
+                            .clickable(enabled = canControl, onClick = onPlayPause),
+                        contentAlignment = Alignment.Center,
                     ) {
                         AppIcon(
                             if (playerUiState.isPlaying) Iconsax.IconsaxPause else Iconsax.IconsaxPlay,
-                            contentDescription = stringResource(if (playerUiState.isPlaying) Res.string.player_pause_content_description else Res.string.player_play_content_description)
+                            contentDescription = stringResource(if (playerUiState.isPlaying) Res.string.player_pause_content_description else Res.string.player_play_content_description),
+                            size = 18.dp,
+                            tint = if (canControl) AppTheme.colors.onPrimary else AppTheme.colors.onSurfaceVariant,
                         )
                     }
                 }
             }
+            MillenniumProgress(
+                progress = playerUiState.progress,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp)
+                    .height(2.5.dp)
+            )
         }
     }
 }

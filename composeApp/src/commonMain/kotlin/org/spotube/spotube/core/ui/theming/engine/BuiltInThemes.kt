@@ -22,26 +22,41 @@ package org.spotube.spotube.core.ui.theming.engine
  * theme author uses) with no assets, so they need no package and can't be removed.
  */
 object BuiltInThemes {
-    /** The plain Millennium look; its accent (Blue/Orange/Lime) is `UserSettings.palette`. Older `builtin:<palette>` ids mean this too. */
+    /** The plain Luna Classic look; its accent (Sky/Orange/Lime) is `UserSettings.palette`. Older `builtin:<palette>` ids mean this too. */
     const val MILLENNIUM_ID = "builtin:millennium"
 
-    /** Settings value of `UserSettings.selectedThemeId` for the default Luna Midnight theme. */
+    /** Settings value of `UserSettings.selectedThemeId` for the default Luna Spotify Black theme. */
     const val LUNA_ID = "builtin:luna"
 
-    /** Settings value of `UserSettings.selectedThemeId` for the Modern theme. */
+    /** Settings value of `UserSettings.selectedThemeId` for Luna Deep Sky theme. */
+    const val LUNA_ABYSS_ID = "builtin:luna-abyss"
+
+    /** Settings value of `UserSettings.selectedThemeId` for Luna Moon Ice theme. */
+    const val LUNA_FROST_ID = "builtin:luna-frost"
+
+    /** Settings value of `UserSettings.selectedThemeId` for the Modern minimal theme. */
     const val MODERN_ID = "builtin:modern"
 
-    /** Whether [id] names a theme provided by this object. */
-    fun isBuiltIn(id: String?): Boolean = id == LUNA_ID || id == MODERN_ID
+    /** Whether [id] names a JSON-backed built-in theme provided by this object. */
+    fun isBuiltIn(id: String?): Boolean =
+        id == LUNA_ID || id == LUNA_ABYSS_ID || id == LUNA_FROST_ID || id == MODERN_ID
 
     private val luna: ThemePackage by lazy { ThemePackage(LUNA_JSON, emptyMap()) }
+    private val lunaAbyss: ThemePackage by lazy { ThemePackage(LUNA_ABYSS_JSON, emptyMap()) }
+    private val lunaFrost: ThemePackage by lazy { ThemePackage(LUNA_FROST_JSON, emptyMap()) }
     private val modern: ThemePackage by lazy { ThemePackage(MODERN_JSON, emptyMap()) }
 
-    /** Parses the Luna Midnight theme; the id inside its JSON is internal, the selectable id is [LUNA_ID]. */
-    fun loadLuna(cacheDir: String): LoadedTheme {
-        val base = requireNotNull(loadTheme(luna, cacheDir, LinkedHashSet())) { "built-in Luna theme is invalid" }
-        return base
-    }
+    private fun loadBuiltInPackage(pkg: ThemePackage, name: String, cacheDir: String): LoadedTheme =
+        requireNotNull(loadTheme(pkg, cacheDir, LinkedHashSet())) { "built-in $name theme is invalid" }
+
+    /** Parses the default Luna Spotify Black theme (`builtin:luna`). */
+    fun loadLuna(cacheDir: String): LoadedTheme = loadBuiltInPackage(luna, "Luna", cacheDir)
+
+    /** Parses the Luna Deep Sky theme (`builtin:luna-abyss`). */
+    fun loadLunaAbyss(cacheDir: String): LoadedTheme = loadBuiltInPackage(lunaAbyss, "Luna Abyss", cacheDir)
+
+    /** Parses the Luna Moon Ice theme (`builtin:luna-frost`). */
+    fun loadLunaFrost(cacheDir: String): LoadedTheme = loadBuiltInPackage(lunaFrost, "Luna Frost", cacheDir)
 
     /** Parses the Modern theme; the id inside its JSON is internal, the selectable id is [MODERN_ID]. */
     fun loadModern(cacheDir: String): LoadedTheme {
@@ -66,7 +81,7 @@ internal const val MODERN_JSON = """
   "id": "modern",
   "name": "Modern",
   "version": "1.0.0",
-  "author": "Spotube Team",
+  "author": "LunaTunes",
   "description": "Neutral, flat and minimal.",
 
   "parameters": {
@@ -582,27 +597,36 @@ internal const val MODERN_JSON = """
 }
 """
 
-/**
- * "Luna Midnight": LunaTunes' signature pitch-black & sky-blue visual identity.
- * Deep obsidian surfaces (#030508 / #080D16) paired with luminous sky-blue accents (#38BDF8).
- */
-internal const val LUNA_JSON = """
+/** Builds a LunaTunes dark sky-blue JSON theme from its core palette tokens without duplicating structure. */
+internal fun lunaThemeJson(
+    id: String,
+    name: String,
+    description: String,
+    defaultAccent: String = "sky",
+    bgDark: String = "#000000",
+    bgTopDark: String = "#051120",
+    surfaceDark: String = "#0C1017",
+    raisedDark: String = "#131B27",
+    mutedDark: String = "#172233",
+    borderDark: String = "#1D2E45",
+    skyBorderDark: String = "#38BDF84D",
+): String = """
 {
   "schema": "1.4.0",
-  "id": "luna",
-  "name": "Luna Midnight",
+  "id": "$id",
+  "name": "$name",
   "version": "1.0.0",
   "author": "d4rxh / LunaTunes",
-  "description": "Pitch-black obsidian surfaces illuminated with glowing sky-blue accents.",
+  "description": "$description",
 
   "parameters": {
     "accent": {
-      "type": "enum", "label": "Sky accent", "default": "sky",
+      "type": "enum", "label": "Sky accent", "default": "$defaultAccent",
       "options": [
-        { "value": "sky",    "label": "Sky Blue",  "color": "#38BDF8" },
-        { "value": "ice",    "label": "Moon Ice",  "color": "#7DD3FC" },
+        { "value": "sky",    "label": "Sky Blue",       "color": "#38BDF8" },
+        { "value": "ice",    "label": "Moon Ice",       "color": "#7DD3FC" },
         { "value": "azure",  "label": "Electric Azure", "color": "#0EA5E9" },
-        { "value": "cobalt", "label": "Deep Cobalt", "color": "#3B82F6" }
+        { "value": "cobalt", "label": "Deep Cobalt",    "color": "#3B82F6" }
       ]
     },
     "radius": { "type": "number", "label": "Corner radius", "default": 12, "min": 4, "max": 20, "step": 1 },
@@ -617,49 +641,49 @@ internal const val LUNA_JSON = """
   },
 
   "vars": {
-    "none":    { "type": "color", "default": "#00000000" },
-    "r":       { "type": "number", "value": "{params.radius}" },
-    "rSm":     { "type": "number", "value": ["max", 2, ["sub", "{params.radius}", 4]] },
-    "rLg":     { "type": "number", "value": ["add", "{params.radius}", 4] },
-    "rXl":     { "type": "number", "value": ["add", "{params.radius}", 8] },
-    "padH":    { "type": "number", "value": ["match", "{params.density}", { "compact": 12, "comfortable": 16, "spacious": 20 }] },
-    "padV":    { "type": "number", "value": ["match", "{params.density}", { "compact": 6, "comfortable": 8, "spacious": 12 }] },
-    "ctl":     { "type": "number", "value": ["match", "{params.density}", { "compact": 36, "comfortable": 42, "spacious": 48 }] },
-    "rowH":    { "type": "number", "value": ["match", "{params.density}", { "compact": 46, "comfortable": 58, "spacious": 70 }] },
-    "rowPadH": { "type": "number", "value": ["match", "{params.density}", { "compact": 10, "comfortable": 14, "spacious": 18 }] },
-    "rowPadV": { "type": "number", "value": ["match", "{params.density}", { "compact": 6, "comfortable": 10, "spacious": 14 }] },
-    "bg":      { "type": "color", "value": { "light": "#F8FCFF", "dark": "#030508" } },
-    "surface": { "type": "color", "value": { "light": "#FFFFFF", "dark": "#070C14" } },
-    "raised":  { "type": "color", "value": { "light": "#F0F9FF", "dark": "#0C1524" } },
-    "muted":   { "type": "color", "value": { "light": "#E0F2FE", "dark": "#101E33" } },
-    "fg":      { "type": "color", "value": { "light": "#082F49", "dark": "#F0F9FF" } },
-    "mutedFg": { "type": "color", "value": { "light": "#0369A1", "dark": "#8FB4D4" } },
-    "border":  { "type": "color", "value": { "light": "#BAE6FD", "dark": "#1B3554" } },
-    "skyBorder": { "type": "color", "value": { "light": "#7DD3FC", "dark": "#38BDF848" } },
+    "none":      { "type": "color", "default": "#00000000" },
+    "r":         { "type": "number", "value": "{params.radius}" },
+    "rSm":       { "type": "number", "value": ["max", 2, ["sub", "{params.radius}", 4]] },
+    "rLg":       { "type": "number", "value": ["add", "{params.radius}", 4] },
+    "rXl":       { "type": "number", "value": ["add", "{params.radius}", 8] },
+    "padH":      { "type": "number", "value": ["match", "{params.density}", { "compact": 12, "comfortable": 16, "spacious": 20 }] },
+    "padV":      { "type": "number", "value": ["match", "{params.density}", { "compact": 6, "comfortable": 8, "spacious": 12 }] },
+    "ctl":       { "type": "number", "value": ["match", "{params.density}", { "compact": 36, "comfortable": 42, "spacious": 48 }] },
+    "rowH":      { "type": "number", "value": ["match", "{params.density}", { "compact": 46, "comfortable": 58, "spacious": 70 }] },
+    "rowPadH":   { "type": "number", "value": ["match", "{params.density}", { "compact": 10, "comfortable": 14, "spacious": 18 }] },
+    "rowPadV":   { "type": "number", "value": ["match", "{params.density}", { "compact": 6, "comfortable": 10, "spacious": 14 }] },
+    "bg":        { "type": "color", "value": { "light": "#F8FCFF", "dark": "$bgDark" } },
+    "surface":   { "type": "color", "value": { "light": "#FFFFFF", "dark": "$surfaceDark" } },
+    "raised":    { "type": "color", "value": { "light": "#F0F9FF", "dark": "$raisedDark" } },
+    "muted":     { "type": "color", "value": { "light": "#E0F2FE", "dark": "$mutedDark" } },
+    "fg":        { "type": "color", "value": { "light": "#082F49", "dark": "#F8FAFC" } },
+    "mutedFg":   { "type": "color", "value": { "light": "#0369A1", "dark": "#94B8D7" } },
+    "border":    { "type": "color", "value": { "light": "#BAE6FD", "dark": "$borderDark" } },
+    "skyBorder": { "type": "color", "value": { "light": "#7DD3FC", "dark": "$skyBorderDark" } },
     "primary": { "type": "color", "value": ["match", "{params.accent}", {
       "sky":    { "light": "#0284C7", "dark": "#38BDF8" },
       "ice":    { "light": "#0EA5E9", "dark": "#7DD3FC" },
       "azure":  { "light": "#0369A1", "dark": "#0EA5E9" },
       "cobalt": { "light": "#2563EB", "dark": "#60A5FA" }
     }] },
-    "primaryTop":    { "type": "color", "value": { "light": "#38BDF8", "dark": "#7DD3FC" } },
-    "primaryBottom": { "type": "color", "value": { "light": "#0369A1", "dark": "#0284C7" } },
-    "primaryFg":     { "type": "color", "value": { "light": "#FFFFFF", "dark": "#020617" } },
-    "primaryHover":  { "type": "color", "value": ["alpha", "{vars.primary}", 0.88] },
-    "accentWash":    { "type": "color", "value": ["alpha", "{vars.primary}", 0.16] },
-    "destructive":   { "type": "color", "value": { "light": "#DC2626", "dark": "#F87171" } },
-    "destructiveFg": { "type": "color", "default": "#020617" },
+    "primaryTop":       { "type": "color", "value": { "light": "#38BDF8", "dark": "#7DD3FC" } },
+    "primaryBottom":    { "type": "color", "value": { "light": "#0369A1", "dark": "#0284C7" } },
+    "primaryFg":        { "type": "color", "value": { "light": "#FFFFFF", "dark": "#020617" } },
+    "primaryHover":     { "type": "color", "value": ["alpha", "{vars.primary}", 0.88] },
+    "accentWash":       { "type": "color", "value": ["alpha", "{vars.primary}", 0.16] },
+    "destructive":      { "type": "color", "value": { "light": "#DC2626", "dark": "#F87171" } },
+    "destructiveFg":    { "type": "color", "default": "#020617" },
     "destructiveHover": { "type": "color", "value": ["alpha", "{vars.destructive}", 0.88] },
-    "ring":   { "type": "color", "value": "{vars.primary}" },
-    "wash":   { "type": "color", "value": { "light": "#0284C712", "dark": "#38BDF818" } },
-    "shadow": { "type": "color", "value": { "light": "#0284C722", "dark": "#000000A0" } }
+    "ring":             { "type": "color", "value": "{vars.primary}" },
+    "wash":             { "type": "color", "value": { "light": "#0284C712", "dark": "#38BDF818" } },
+    "shadow":           { "type": "color", "value": { "light": "#0284C722", "dark": "#000000A0" } }
   },
 
   "tokens": {
     "app": {
-      "background": { "light": ["gradient", "#FFFFFF", "#F0F9FF"], "dark": ["gradient", "#061121", "#030508", "#010204"] },
-      "panel":      { "light": "#FFFFFF", "dark": ["gradient", "#0B1525", "#070D18"] },
-      "bevel":      { "light": "#E0F2FE", "dark": "#101E33" }
+      "background": { "light": ["gradient", "#FFFFFF", "#F0F9FF"], "dark": ["gradient", "$bgTopDark", "$bgDark", "$bgDark"] },
+      "panel":      { "light": "#FFFFFF", "dark": ["gradient", "$raisedDark", "$surfaceDark"] },
+      "bevel":      { "light": "#E0F2FE", "dark": "$mutedDark" }
     },
     "color": {
       "background": "{vars.bg}",
@@ -767,7 +791,7 @@ internal const val LUNA_JSON = """
 
     "progress": {
       "base": {
-        "shape": "pill", "height": 6, "trackBackground": "{vars.muted}", "borderColor": "{vars.none}", "borderWidth": 0,
+        "shape": "pill", "height": 5, "trackBackground": "{vars.muted}", "borderColor": "{vars.none}", "borderWidth": 0,
         "progressBackground": "{vars.primary}", "progressShape": "pill", "progressInnerGlowColor": "{vars.none}", "progressBottomRimColor": null,
         "trackBottomRimColor": null
       }
@@ -775,7 +799,7 @@ internal const val LUNA_JSON = """
 
     "textField": {
       "base": {
-        "background": "{vars.surface}", "borderColor": "{vars.border}", "borderWidth": 1, "shape": "{vars.r}", "minimumHeight": "{vars.ctl}",
+        "background": "{vars.surface}", "borderColor": "{vars.border}", "borderWidth": 1, "shape": "pill", "minimumHeight": "{vars.ctl}",
         "insetShadeColor": "{vars.none}", "cursorColor": "{vars.primary}", "interactionOverlay": "{vars.none}",
         "placeholderColor": "{vars.mutedFg}", "labelColor": "{vars.fg}"
       },
@@ -784,7 +808,7 @@ internal const val LUNA_JSON = """
 
     "card": {
       "base": {
-        "shape": "{vars.rLg}", "background": "{vars.surface}", "borderColor": "{vars.skyBorder}", "borderWidth": 1,
+        "shape": "{vars.rLg}", "background": "{vars.surface}", "borderColor": "{vars.border}", "borderWidth": 1,
         "shadowElevation": 0, "shadowColor": "{vars.shadow}", "insetShadeColor": "{vars.none}", "interactionOverlay": "{vars.none}"
       }
     },
@@ -951,8 +975,8 @@ internal const val LUNA_JSON = """
 
     "tabGroup": {
       "base": {
-        "listBackground": "{vars.muted}", "listShape": "{vars.r}", "listBorderColor": "{vars.border}", "listBorderWidth": 1, "listShadowElevation": 0,
-        "tabShape": "{vars.rSm}", "selectedTabBackground": "{vars.primary}", "selectedTabForeground": "{vars.primaryFg}", "unselectedTabForeground": "{vars.mutedFg}",
+        "listBackground": "{vars.muted}", "listShape": "pill", "listBorderColor": "{vars.border}", "listBorderWidth": 1, "listShadowElevation": 0,
+        "tabShape": "pill", "selectedTabBackground": "{vars.primary}", "selectedTabForeground": "{vars.primaryFg}", "unselectedTabForeground": "{vars.mutedFg}",
         "selectedTabBorderColor": "{vars.none}", "tabGlowColor": "{vars.none}", "tabElevation": 0, "tabHoverScale": 1, "tabPressedScale": 1
       }
     },
@@ -974,20 +998,20 @@ internal const val LUNA_JSON = """
       "base": { "background": "{vars.raised}", "foreground": "{vars.fg}", "borderColor": "{vars.skyBorder}", "borderWidth": 1, "shape": "{vars.r}", "shadowElevation": 0, "shadowColor": "{vars.shadow}" }
     },
 
-    "topAppBar": { "base": { "background": "{vars.bg}", "separatorColor": "{vars.border}" } },
+    "topAppBar": { "base": { "background": "{vars.bg}", "separatorColor": "{vars.none}" } },
 
     "bottomNavigationBar": {
       "variants": {
         "main": {
           "base": {
-            "background": "{vars.surface}", "foreground": "{vars.fg}", "shape": "rect", "borderWidth": 0, "shadowElevation": 0,
+            "background": "{vars.bg}", "foreground": "{vars.fg}", "shape": "rect", "borderWidth": 0, "shadowElevation": 0,
             "minimumHeight": 64, "contentPadding": [8, 6], "itemSpacing": 4,
-            "overlayBrush": ["linear", 180, ["{vars.skyBorder}", 0], ["{vars.skyBorder}", 0.02], ["#00000000", 0.02], ["#00000000", 1]]
+            "overlayBrush": ["linear", 180, ["{vars.border}", 0], ["{vars.border}", 0.02], ["#00000000", 0.02], ["#00000000", 1]]
           }
         },
         "item": {
           "base": {
-            "background": "{vars.none}", "foreground": "{vars.mutedFg}", "shape": "{vars.r}", "minimumHeight": 52, "iconSize": 20, "borderWidth": 0, "borderColor": "{vars.none}",
+            "background": "{vars.none}", "foreground": "{vars.mutedFg}", "shape": "pill", "minimumHeight": 50, "iconSize": 20, "borderWidth": 0, "borderColor": "{vars.none}",
             "shadowElevation": 0, "innerGlowColor": "{vars.none}", "bottomRimColor": null, "orbColor": null, "overlayBrush": "{vars.none}",
             "hoverScale": 1, "pressedScale": 1, "labelStyle": { "fontSize": 12, "fontWeight": 500 }
           },
@@ -1030,7 +1054,7 @@ internal const val LUNA_JSON = """
             "hovered":  { "background": "{vars.wash}", "iconTint": "{vars.primary}" },
             "focused":  { "background": "{vars.wash}", "iconTint": "{vars.primary}", "borderWidth": 2, "borderColor": "{vars.ring}" },
             "pressed":  { "background": "{vars.wash}", "iconTint": "{vars.primary}" },
-            "selected": { "background": "{vars.accentWash}", "foreground": "{vars.primary}", "iconTint": "{vars.primary}", "labelStyle": { "fontWeight": 600 } }
+            "selected": { "background": "{vars.accentWash}", "foreground": "{vars.primary}", "iconTint": "{vars.primary}", "labelStyle": { "fontWeight": 700 } }
           }
         }
       }
@@ -1048,7 +1072,7 @@ internal const val LUNA_JSON = """
           }
         },
         "artwork": { "base": { "shape": "{vars.r}" } },
-        "info": { "base": { "titleStyle": { "fontSize": 14, "fontWeight": 600 } } }
+        "info": { "base": { "titleStyle": { "fontSize": 14, "fontWeight": 700 } } }
       }
     },
 
@@ -1065,16 +1089,16 @@ internal const val LUNA_JSON = """
 
     "floatingPlayer": {
       "variants": {
-        "root": { "base": { "background": "{vars.raised}", "shape": ["{vars.rLg}", "{vars.rLg}", "{vars.rSm}", "{vars.rSm}"], "borderColor": "{vars.skyBorder}", "borderWidth": 1, "shadowElevation": 0, "horizontalMargin": 8 } },
+        "root": { "base": { "background": "{vars.raised}", "shape": ["{vars.rLg}", "{vars.rLg}", "{vars.r}", "{vars.r}"], "borderColor": "{vars.skyBorder}", "borderWidth": 1, "shadowElevation": 0, "horizontalMargin": 10 } },
         "artwork": { "base": { "shape": "{vars.rSm}", "background": "{vars.muted}" } },
-        "info": { "base": { "titleStyle": { "fontWeight": 600 } } }
+        "info": { "base": { "titleStyle": { "fontWeight": 700 } } }
       }
     },
 
     "largePlayer": {
       "variants": {
         "artwork": { "base": { "shape": "{vars.r}", "background": "{vars.muted}" } },
-        "info": { "base": { "titleStyle": { "fontWeight": 600 } } },
+        "info": { "base": { "titleStyle": { "fontWeight": 700 } } },
         "transport": { "base": { "activeTint": "{vars.primary}", "inactiveTint": "{vars.mutedFg}" } }
       }
     },
@@ -1083,7 +1107,7 @@ internal const val LUNA_JSON = """
       "variants": {
         "artwork": { "base": { "shape": "{vars.rXl}", "background": "{vars.muted}" } },
         "info": { "base": { "titleStyle": { "fontWeight": 700 } } },
-        "transport": { "base": { "activeTint": "{vars.primary}", "inactiveTint": "{vars.mutedFg}" } },
+        "transport": { "base": { "activeTint": "{vars.primary}", "inactiveTint": "{vars.mutedFg}", "playIconSize": 28 } },
         "lyrics": { "base": { "shadowElevation": 0 } }
       }
     },
@@ -1112,6 +1136,8 @@ internal const val LUNA_JSON = """
 
     "featuredCarousel": { "base": { "cardShape": "{vars.rXl}" } },
 
+    "section": { "header": { "base": { "titleStyle": { "fontSize": 20, "fontWeight": 700 } } } },
+
     "emptyState": { "base": { "iconBoxShape": "{vars.r}", "iconBoxBackground": "{vars.muted}", "iconBoxBorderColor": "{vars.skyBorder}" } },
 
     "loginRequired": { "base": { "badgeShape": "{vars.r}", "badgeBackground": "{vars.muted}" } },
@@ -1122,3 +1148,48 @@ internal const val LUNA_JSON = """
   }
 }
 """
+
+/** Default Spotify-inspired OLED Black & Sky-Blue theme. */
+internal val LUNA_JSON: String = lunaThemeJson(
+    id = "luna",
+    name = "Luna Spotify Black",
+    description = "Spotify-inspired pitch-black OLED canvas paired with electric sky-blue accents.",
+    defaultAccent = "sky",
+    bgDark = "#000000",
+    bgTopDark = "#061324",
+    surfaceDark = "#0D1117",
+    raisedDark = "#141C28",
+    mutedDark = "#1A2638",
+    borderDark = "#1E3048",
+    skyBorderDark = "#38BDF855",
+)
+
+/** Deep cosmic obsidian with saturated electric azure glow. */
+internal val LUNA_ABYSS_JSON: String = lunaThemeJson(
+    id = "luna-abyss",
+    name = "Luna Deep Sky",
+    description = "Deep abyssal black surfaces with neon electric azure highlights.",
+    defaultAccent = "azure",
+    bgDark = "#020307",
+    bgTopDark = "#071A33",
+    surfaceDark = "#070E18",
+    raisedDark = "#0D1A2B",
+    mutedDark = "#132540",
+    borderDark = "#1B3B64",
+    skyBorderDark = "#0EA5E966",
+)
+
+/** Frosted dark slate with crisp moonlight ice-blue accents. */
+internal val LUNA_FROST_JSON: String = lunaThemeJson(
+    id = "luna-frost",
+    name = "Luna Moon Ice",
+    description = "Midnight slate-black surfaces illuminated with bright moonlight ice-blue.",
+    defaultAccent = "ice",
+    bgDark = "#05070B",
+    bgTopDark = "#0B1626",
+    surfaceDark = "#0C121C",
+    raisedDark = "#141E2E",
+    mutedDark = "#1B2940",
+    borderDark = "#263B57",
+    skyBorderDark = "#7DD3FC55",
+)

@@ -164,11 +164,11 @@
     <string name="settings_preview_secondary">Dodatkowy</string>
 
     <string name="settings_palette_title">Paleta</string>
-    <string name="settings_palette_subtitle_current">Paleta akcentów Millennium. Obecnie: %1$s</string>
+    <string name="settings_palette_subtitle_current">Paleta akcentów Luna Classic. Obecnie: %1$s</string>
     <string name="settings_palette_dialog_title">Paleta</string>
-    <string name="settings_palette_dialog_description">Wybierz paletę akcentów Millennium i zobacz jej podgląd w jasnym i ciemnym motywie.</string>
+    <string name="settings_palette_dialog_description">Wybierz paletę akcentów Luna Classic i zobacz jej podgląd w jasnym i ciemnym motywie.</string>
     <string name="settings_palette_label">Paleta</string>
-    <string name="settings_appearance_subtitle_palette">Paleta i akcent Millennium. Obecnie: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Paleta i akcent Luna Classic. Obecnie: %1$s</string>
     <string name="settings_palette_blue">Niebieska</string>
     <string name="settings_palette_orange">Pomarańczowa</string>
     <string name="settings_palette_lime">Limonkowa</string>

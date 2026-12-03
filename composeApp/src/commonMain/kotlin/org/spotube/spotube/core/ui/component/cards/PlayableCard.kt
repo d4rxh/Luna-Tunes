@@ -26,6 +26,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -35,7 +38,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import org.spotube.spotube.core.ui.theming.AppTheme
 
 import org.spotube.spotube.core.ui.theming.engine.AppComponents
 import org.spotube.spotube.core.ui.theming.engine.AppSlots
@@ -165,12 +170,13 @@ fun PlayableCard(
                                     Spacer(modifier = Modifier.height(artworkTheme.actionSpacing))
                                 }
                                 onPlay?.let {
-                                    MillenniumIconButton(
-                                        onClick = onPlay,
-                                        loading = playLoading,
-                                        modifier = Modifier.size(artworkTheme.actionSize),
-                                        style = MillenniumIconButtonStyle.Primary
-
+                                    Box(
+                                        modifier = Modifier
+                                            .size(40.dp)
+                                            .clip(CircleShape)
+                                            .background(AppTheme.colors.primary)
+                                            .clickable(enabled = !playLoading, onClick = onPlay),
+                                        contentAlignment = Alignment.Center,
                                     ) {
                                         AppIcon(
                                             imageVector = if (isPlaying) {
@@ -183,7 +189,8 @@ fun PlayableCard(
                                                     Res.string.player_play_content_description
                                                 }
                                             ),
-                                            tint = LocalTextStyle.current.color
+                                            size = 18.dp,
+                                            tint = AppTheme.colors.onPrimary,
                                         )
                                     }
                                 }

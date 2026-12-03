@@ -164,11 +164,11 @@
     <string name="settings_preview_secondary">Другорядна</string>
 
     <string name="settings_palette_title">Палітра</string>
-    <string name="settings_palette_subtitle_current">Акцентна палітра Millennium. Зараз: %1$s</string>
+    <string name="settings_palette_subtitle_current">Акцентна палітра Luna Classic. Зараз: %1$s</string>
     <string name="settings_palette_dialog_title">Палітра</string>
-    <string name="settings_palette_dialog_description">Виберіть акцентну палітру Millennium і перегляньте її у світлій і темній темах.</string>
+    <string name="settings_palette_dialog_description">Виберіть акцентну палітру Luna Classic і перегляньте її у світлій і темній темах.</string>
     <string name="settings_palette_label">Палітра</string>
-    <string name="settings_appearance_subtitle_palette">Палітра Millennium і акцент. Зараз: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Палітра Luna Classic і акцент. Зараз: %1$s</string>
     <string name="settings_palette_blue">Синя</string>
     <string name="settings_palette_orange">Помаранчева</string>
     <string name="settings_palette_lime">Лаймова</string>

@@ -168,11 +168,11 @@
     <string name="settings_preview_secondary">ثانوي</string>
 
     <string name="settings_palette_title">لوحة الألوان</string>
-    <string name="settings_palette_subtitle_current">لوحة ألوان تمييز Millennium. الحالية: %1$s</string>
+    <string name="settings_palette_subtitle_current">لوحة ألوان تمييز Luna Classic. الحالية: %1$s</string>
     <string name="settings_palette_dialog_title">لوحة الألوان</string>
-    <string name="settings_palette_dialog_description">اختر لوحة ألوان تمييز Millennium واعرض معاينتها في الوضعين الفاتح والداكن.</string>
+    <string name="settings_palette_dialog_description">اختر لوحة ألوان تمييز Luna Classic واعرض معاينتها في الوضعين الفاتح والداكن.</string>
     <string name="settings_palette_label">لوحة الألوان</string>
-    <string name="settings_appearance_subtitle_palette">لوحة ألوان Millennium ولون التمييز. الحالية: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">لوحة ألوان Luna Classic ولون التمييز. الحالية: %1$s</string>
     <string name="settings_palette_blue">أزرق</string>
     <string name="settings_palette_orange">برتقالي</string>
     <string name="settings_palette_lime">ليموني</string>

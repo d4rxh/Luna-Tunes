@@ -204,7 +204,7 @@ val sharedModules = module {
         org.spotube.spotube.core.network.github.GitHubClient(
             httpClient = get<HttpClientFactory>().default,
             store = org.spotube.spotube.core.network.github.GitHubCacheStore(get<Database>().githubCacheDataStore),
-            userAgent = "Spotube/${org.spotube.spotube.AppBuildInfo.VERSION}")
+            userAgent = "LunaTunes/${org.spotube.spotube.AppBuildInfo.VERSION}")
     }
     single { org.spotube.spotube.modules.settings.ThemeGitHubRepository(get()) }
     single { org.spotube.spotube.modules.plugin.GitHubPluginRepository(get()) }

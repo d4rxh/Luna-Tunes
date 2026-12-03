@@ -31,15 +31,21 @@ import kotlin.test.assertNotEquals
 class BuiltInThemesTest {
     @Test
     fun lunaLoadsAndCompilesWithoutWarningsInBothAppearances() {
-        val theme = BuiltInThemes.loadLuna("build/tmp/builtin-cache")
-        assertEquals(emptySet(), theme.problems)
-        for (dark in listOf(true, false)) {
-            val compiled = compileTheme(
-                doc = theme.doc, assets = theme.assets, env = ThemeEnv(dark, compact = false),
-                baseColors = MillenniumColorSchemes().resolve(MillenniumPalette.Blue, dark),
-                baseComponents = MillenniumDarkThemeComponents, parseProblems = theme.problems,
-            )
-            assertEquals(emptyList(), compiled.problems, "dark=$dark")
+        val themes = listOf(
+            BuiltInThemes.loadLuna("build/tmp/builtin-cache"),
+            BuiltInThemes.loadLunaAbyss("build/tmp/builtin-cache"),
+            BuiltInThemes.loadLunaFrost("build/tmp/builtin-cache"),
+        )
+        for (theme in themes) {
+            assertEquals(emptySet(), theme.problems, theme.name)
+            for (dark in listOf(true, false)) {
+                val compiled = compileTheme(
+                    doc = theme.doc, assets = theme.assets, env = ThemeEnv(dark, compact = false),
+                    baseColors = MillenniumColorSchemes().resolve(MillenniumPalette.Blue, dark),
+                    baseComponents = MillenniumDarkThemeComponents, parseProblems = theme.problems,
+                )
+                assertEquals(emptyList(), compiled.problems, "${theme.name} dark=$dark")
+            }
         }
     }
 
@@ -62,6 +68,8 @@ class BuiltInThemesTest {
     @Test
     fun idsAreRecognised() {
         assertEquals(true, BuiltInThemes.isBuiltIn(BuiltInThemes.LUNA_ID))
+        assertEquals(true, BuiltInThemes.isBuiltIn(BuiltInThemes.LUNA_ABYSS_ID))
+        assertEquals(true, BuiltInThemes.isBuiltIn(BuiltInThemes.LUNA_FROST_ID))
         assertEquals(true, BuiltInThemes.isBuiltIn(BuiltInThemes.MODERN_ID))
         assertEquals(false, BuiltInThemes.isBuiltIn("builtin:blue"))
         assertEquals(false, BuiltInThemes.isBuiltIn(null))

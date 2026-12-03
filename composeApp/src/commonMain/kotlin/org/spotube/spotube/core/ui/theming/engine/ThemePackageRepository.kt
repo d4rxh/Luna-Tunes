@@ -97,13 +97,17 @@ class ThemePackageRepository(private val dataDir: String, private val cacheDir: 
     private val _installed = MutableStateFlow<List<LoadedTheme>>(emptyList())
     val installed: StateFlow<List<LoadedTheme>> = _installed.asStateFlow()
 
-    /** The bundled Luna Midnight theme (`builtin:luna`) and Modern theme (`builtin:modern`). */
+    /** Bundled LunaTunes built-in themes and Modern minimal look. */
     val luna: LoadedTheme = BuiltInThemes.loadLuna(cacheDir)
+    val lunaAbyss: LoadedTheme = BuiltInThemes.loadLunaAbyss(cacheDir)
+    val lunaFrost: LoadedTheme = BuiltInThemes.loadLunaFrost(cacheDir)
     val modern: LoadedTheme = BuiltInThemes.loadModern(cacheDir)
 
-    /** The theme to apply for the selected id: a built-in one, an installed one, or null for the plain Millennium look. */
+    /** The theme to apply for the selected id: a built-in one, an installed one, or null for the plain Luna Classic look. */
     fun themeFor(selectedId: String?, installed: List<LoadedTheme>): LoadedTheme? = when (selectedId) {
         BuiltInThemes.LUNA_ID -> luna
+        BuiltInThemes.LUNA_ABYSS_ID -> lunaAbyss
+        BuiltInThemes.LUNA_FROST_ID -> lunaFrost
         BuiltInThemes.MODERN_ID -> modern
         else -> installed.firstOrNull { it.id == selectedId }
     }

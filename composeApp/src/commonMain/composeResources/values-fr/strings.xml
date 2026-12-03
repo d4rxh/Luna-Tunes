@@ -162,11 +162,11 @@
     <string name="settings_preview_secondary">Secondaire</string>
 
     <string name="settings_palette_title">Palette</string>
-    <string name="settings_palette_subtitle_current">Palette d'accentuation Millennium. Actuelle : %1$s</string>
+    <string name="settings_palette_subtitle_current">Palette d'accentuation Luna Classic. Actuelle : %1$s</string>
     <string name="settings_palette_dialog_title">Palette</string>
-    <string name="settings_palette_dialog_description">Choisissez une palette d'accentuation Millennium et prévisualisez-la en clair et en sombre.</string>
+    <string name="settings_palette_dialog_description">Choisissez une palette d'accentuation Luna Classic et prévisualisez-la en clair et en sombre.</string>
     <string name="settings_palette_label">Palette</string>
-    <string name="settings_appearance_subtitle_palette">Palette Millennium et accentuation. Actuelle : %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Palette Luna Classic et accentuation. Actuelle : %1$s</string>
     <string name="settings_palette_blue">Bleu</string>
     <string name="settings_palette_orange">Orange</string>
     <string name="settings_palette_lime">Citron vert</string>

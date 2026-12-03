@@ -105,9 +105,9 @@ data class ThemeCardUi(
     val isMillennium: Boolean = false,
     /** `#RRGGBB` of the current accent, drawn as the logo of the built-in Millennium card. */
     val swatchColor: String? = null,
-    /** True for the bundled Luna Midnight theme, whose name and description come from string resources. */
+    /** True for the bundled LunaTunes dark sky-blue themes, whose name and description come from string resources. */
     val isLuna: Boolean = false,
-    /** True for the bundled Modern theme, whose name and description come from string resources. */
+    /** True for the bundled Modern minimal theme, whose name and description come from string resources. */
     val isModern: Boolean = false,
     val selected: Boolean,
     val repository: String?,
@@ -195,13 +195,12 @@ data class ThemeStoreUiState(
 )
 
 private const val MILLENNIUM_ID = BuiltInThemes.MILLENNIUM_ID
-private const val MILLENNIUM_REPO = "https://github.com/team-spotube/millennium"
-private const val SPOTUBE_REPO = "https://github.com/d4rxh/Luna-Tunes"
+private const val LUNATUNES_REPO = "https://github.com/d4rxh/Luna-Tunes"
 
 
 /** The theme id to treat as selected: unknown, removed and older `builtin:blue/orange/lime` ids all mean Millennium. */
 internal fun normalizeSelectedThemeId(selected: String?, installedIds: List<String>): String =
-    selected?.takeIf { it == BuiltInThemes.LUNA_ID || it == MILLENNIUM_ID || it == BuiltInThemes.MODERN_ID || it in installedIds } ?: MILLENNIUM_ID
+    selected?.takeIf { BuiltInThemes.isBuiltIn(it) || it == MILLENNIUM_ID || it in installedIds } ?: MILLENNIUM_ID
 
 /** The accent swatch of [palette] (its light-mode accent), as `#RRGGBB`. */
 internal fun MillenniumPalette.accentHex(): String {
@@ -230,9 +229,13 @@ class ThemeStoreViewModel(
         val overrides = pendingParams ?: userSettings.themeParameters
         // Unknown ids and the older builtin:blue/orange/lime values all mean the Millennium look.
         val selectedId = normalizeSelectedThemeId(userSettings.selectedThemeId, installed.map { it.id })
-        val cards = listOf(lunaCard(selectedId, overrides), millenniumCard(selectedId, userSettings.palette)) +
-            modernCard(selectedId, overrides) +
-            installed.map { it.toCard(selectedId, overrides) }
+        val cards = listOf(
+            lunaBuiltInCard(BuiltInThemes.LUNA_ID, themes.luna.doc, "#38BDF8", selectedId, overrides),
+            lunaBuiltInCard(BuiltInThemes.LUNA_ABYSS_ID, themes.lunaAbyss.doc, "#0EA5E9", selectedId, overrides),
+            lunaBuiltInCard(BuiltInThemes.LUNA_FROST_ID, themes.lunaFrost.doc, "#7DD3FC", selectedId, overrides),
+            millenniumCard(selectedId, userSettings.palette),
+            modernCard(selectedId, overrides),
+        ) + installed.map { it.toCard(selectedId, overrides) }
         ThemeStoreUiState(
             themes = cards,
             pending = candidate?.let {
@@ -260,7 +263,6 @@ class ThemeStoreViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeStoreUiState())
 
     init {
-        loadDiscover()
         // Persist once edits settle: the theme recompiles on the saved value, so one drag costs one compile.
         @OptIn(FlowPreview::class)
         viewModelScope.launch {
@@ -303,6 +305,8 @@ class ThemeStoreViewModel(
 
     private fun themeDocFor(id: String) = when (id) {
         BuiltInThemes.LUNA_ID -> themes.luna.doc
+        BuiltInThemes.LUNA_ABYSS_ID -> themes.lunaAbyss.doc
+        BuiltInThemes.LUNA_FROST_ID -> themes.lunaFrost.doc
         BuiltInThemes.MODERN_ID -> themes.modern.doc
         else -> themes.installed.value.firstOrNull { it.id == id }?.doc
     }
@@ -495,9 +499,9 @@ class ThemeStoreViewModel(
     }
 
     private suspend fun millenniumCard(selectedId: String, palette: MillenniumPalette) = ThemeCardUi(
-        id = MILLENNIUM_ID, name = "", version = null, author = "Spotube Team", description = null, logo = null,
+        id = MILLENNIUM_ID, name = "", version = null, author = "LunaTunes", description = null, logo = null,
         isMillennium = true, swatchColor = palette.accentHex(), selected = MILLENNIUM_ID == selectedId,
-        repository = MILLENNIUM_REPO, bugs = "$MILLENNIUM_REPO/issues", homepage = null, contact = null,
+        repository = LUNATUNES_REPO, bugs = "$LUNATUNES_REPO/issues", homepage = LUNATUNES_REPO, contact = null,
         license = "AGPL-3.0", licenseText = null, fontFiles = 0, icons = 0, problems = emptyList(),
         parameters = listOf(
             ThemeParamUi(
@@ -523,19 +527,25 @@ class ThemeStoreViewModel(
         hasCustomParameters = palette != MillenniumPalette.Blue,
     )
 
-    private fun lunaCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(
-        id = BuiltInThemes.LUNA_ID, name = "", version = "1.0.0", author = "d4rxh / LunaTunes", description = null, logo = null,
-        isLuna = true, swatchColor = "#38BDF8", selected = BuiltInThemes.LUNA_ID == selectedId,
-        repository = SPOTUBE_REPO, bugs = "$SPOTUBE_REPO/issues", homepage = SPOTUBE_REPO, contact = null,
+    private fun lunaBuiltInCard(
+        id: String,
+        doc: ThemeDocument,
+        swatchHex: String,
+        selectedId: String,
+        overrides: Map<String, String>,
+    ) = ThemeCardUi(
+        id = id, name = "", version = "1.0.0", author = "d4rxh / LunaTunes", description = null, logo = null,
+        isLuna = true, swatchColor = swatchHex, selected = id == selectedId,
+        repository = LUNATUNES_REPO, bugs = "$LUNATUNES_REPO/issues", homepage = LUNATUNES_REPO, contact = null,
         license = "AGPL-3.0", licenseText = null, fontFiles = 0, icons = 0, problems = emptyList(),
-        parameters = parameterUis(BuiltInThemes.LUNA_ID, themes.luna.doc, overrides),
-        hasCustomParameters = overrides.keys.any { it.startsWith("${BuiltInThemes.LUNA_ID}.") },
+        parameters = parameterUis(id, doc, overrides),
+        hasCustomParameters = overrides.keys.any { it.startsWith("$id.") },
     )
 
     private fun modernCard(selectedId: String, overrides: Map<String, String>) = ThemeCardUi(
-        id = BuiltInThemes.MODERN_ID, name = "", version = null, author = "Spotube Team", description = null, logo = null,
+        id = BuiltInThemes.MODERN_ID, name = "", version = null, author = "LunaTunes", description = null, logo = null,
         isModern = true, selected = BuiltInThemes.MODERN_ID == selectedId,
-        repository = SPOTUBE_REPO, bugs = "$SPOTUBE_REPO/issues", homepage = null, contact = null,
+        repository = LUNATUNES_REPO, bugs = "$LUNATUNES_REPO/issues", homepage = LUNATUNES_REPO, contact = null,
         license = "AGPL-3.0", licenseText = null, fontFiles = 0, icons = 0, problems = emptyList(),
         parameters = parameterUis(BuiltInThemes.MODERN_ID, themes.modern.doc, overrides),
         hasCustomParameters = overrides.keys.any { it.startsWith("${BuiltInThemes.MODERN_ID}.") },

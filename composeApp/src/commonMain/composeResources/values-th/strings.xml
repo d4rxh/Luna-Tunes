@@ -158,11 +158,11 @@
     <string name="settings_preview_secondary">รอง</string>
 
     <string name="settings_palette_title">ชุดสี</string>
-    <string name="settings_palette_subtitle_current">ชุดสีเน้น Millennium ปัจจุบัน: %1$s</string>
+    <string name="settings_palette_subtitle_current">ชุดสีเน้น Luna Classic ปัจจุบัน: %1$s</string>
     <string name="settings_palette_dialog_title">ชุดสี</string>
-    <string name="settings_palette_dialog_description">เลือกชุดสีเน้น Millennium และดูตัวอย่างทั้งในโหมดสว่างและมืด</string>
+    <string name="settings_palette_dialog_description">เลือกชุดสีเน้น Luna Classic และดูตัวอย่างทั้งในโหมดสว่างและมืด</string>
     <string name="settings_palette_label">ชุดสี</string>
-    <string name="settings_appearance_subtitle_palette">ชุดสีและสีเน้น Millennium ปัจจุบัน: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">ชุดสีและสีเน้น Luna Classic ปัจจุบัน: %1$s</string>
     <string name="settings_palette_blue">น้ำเงิน</string>
     <string name="settings_palette_orange">ส้ม</string>
     <string name="settings_palette_lime">เขียวมะนาว</string>

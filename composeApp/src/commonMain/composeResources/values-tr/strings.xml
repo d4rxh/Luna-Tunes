@@ -160,11 +160,11 @@
     <string name="settings_preview_secondary">İkincil</string>
 
     <string name="settings_palette_title">Palet</string>
-    <string name="settings_palette_subtitle_current">Millennium vurgu paleti. Geçerli: %1$s</string>
+    <string name="settings_palette_subtitle_current">Luna Classic vurgu paleti. Geçerli: %1$s</string>
     <string name="settings_palette_dialog_title">Palet</string>
-    <string name="settings_palette_dialog_description">Bir Millennium vurgu paleti seç ve açık ile koyu temada önizle.</string>
+    <string name="settings_palette_dialog_description">Bir Luna Classic vurgu paleti seç ve açık ile koyu temada önizle.</string>
     <string name="settings_palette_label">Palet</string>
-    <string name="settings_appearance_subtitle_palette">Millennium paleti ve vurgu. Geçerli: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Luna Classic paleti ve vurgu. Geçerli: %1$s</string>
     <string name="settings_palette_blue">Mavi</string>
     <string name="settings_palette_orange">Turuncu</string>
     <string name="settings_palette_lime">Limon yeşili</string>

@@ -584,15 +584,19 @@ fun AppExpandedPlayer(
                     ) {
                         AppIcon(Iconsax.IconsaxPrevious, contentDescription = stringResource(Res.string.player_previous_content_description))
                     }
-                    MillenniumIconButton(
-                        onClick = ::onPlayPause,
-                        style = MillenniumIconButtonStyle.Primary
+                    Box(
+                        modifier = Modifier
+                            .size(62.dp)
+                            .clip(CircleShape)
+                            .background(AppTheme.colors.primary)
+                            .clickable(onClick = ::onPlayPause),
+                        contentAlignment = Alignment.Center,
                     ) {
                         AppIcon(
                             if (playerUiState.isPlaying) Iconsax.IconsaxPause else Iconsax.IconsaxPlay,
                             contentDescription = stringResource(if (playerUiState.isPlaying) Res.string.player_pause_content_description else Res.string.player_play_content_description),
-                            modifier = Modifier.size(transport.playIconSize),
-                            tint = LocalTextStyle.current.color
+                            size = transport.playIconSize,
+                            tint = AppTheme.colors.onPrimary,
                         )
                     }
                     MillenniumIconButton(

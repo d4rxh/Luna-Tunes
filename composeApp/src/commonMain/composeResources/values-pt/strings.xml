@@ -162,11 +162,11 @@
     <string name="settings_preview_secondary">Secundário</string>
 
     <string name="settings_palette_title">Paleta</string>
-    <string name="settings_palette_subtitle_current">Paleta de destaque Millennium. Atual: %1$s</string>
+    <string name="settings_palette_subtitle_current">Paleta de destaque Luna Classic. Atual: %1$s</string>
     <string name="settings_palette_dialog_title">Paleta</string>
-    <string name="settings_palette_dialog_description">Escolha uma paleta de destaque Millennium e veja como fica no claro e no escuro.</string>
+    <string name="settings_palette_dialog_description">Escolha uma paleta de destaque Luna Classic e veja como fica no claro e no escuro.</string>
     <string name="settings_palette_label">Paleta</string>
-    <string name="settings_appearance_subtitle_palette">Paleta Millennium e destaque. Atual: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Paleta Luna Classic e destaque. Atual: %1$s</string>
     <string name="settings_palette_blue">Azul</string>
     <string name="settings_palette_orange">Laranja</string>
     <string name="settings_palette_lime">Lima</string>

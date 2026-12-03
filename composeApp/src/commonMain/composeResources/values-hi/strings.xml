@@ -159,11 +159,11 @@
     <string name="settings_preview_secondary">सेकेंडरी</string>
 
     <string name="settings_palette_title">पैलेट</string>
-    <string name="settings_palette_subtitle_current">Millennium एक्सेंट पैलेट। मौजूदा: %1$s</string>
+    <string name="settings_palette_subtitle_current">Luna Classic एक्सेंट पैलेट। मौजूदा: %1$s</string>
     <string name="settings_palette_dialog_title">पैलेट</string>
-    <string name="settings_palette_dialog_description">Millennium एक्सेंट पैलेट चुनें और उसे लाइट और डार्क में देखें।</string>
+    <string name="settings_palette_dialog_description">Luna Classic एक्सेंट पैलेट चुनें और उसे लाइट और डार्क में देखें।</string>
     <string name="settings_palette_label">पैलेट</string>
-    <string name="settings_appearance_subtitle_palette">Millennium पैलेट और एक्सेंट। मौजूदा: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Luna Classic पैलेट और एक्सेंट। मौजूदा: %1$s</string>
     <string name="settings_palette_blue">नीला</string>
     <string name="settings_palette_orange">नारंगी</string>
     <string name="settings_palette_lime">लाइम</string>

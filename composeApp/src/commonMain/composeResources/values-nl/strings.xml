@@ -160,11 +160,11 @@
     <string name="settings_preview_secondary">Secundair</string>
 
     <string name="settings_palette_title">Palet</string>
-    <string name="settings_palette_subtitle_current">Millennium-accentpalet. Huidig: %1$s</string>
+    <string name="settings_palette_subtitle_current">Luna Classic-accentpalet. Huidig: %1$s</string>
     <string name="settings_palette_dialog_title">Palet</string>
-    <string name="settings_palette_dialog_description">Kies een Millennium-accentpalet en bekijk het in licht en donker.</string>
+    <string name="settings_palette_dialog_description">Kies een Luna Classic-accentpalet en bekijk het in licht en donker.</string>
     <string name="settings_palette_label">Palet</string>
-    <string name="settings_appearance_subtitle_palette">Millennium-palet en accent. Huidig: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Luna Classic-palet en accent. Huidig: %1$s</string>
     <string name="settings_palette_blue">Blauw</string>
     <string name="settings_palette_orange">Oranje</string>
     <string name="settings_palette_lime">Limoen</string>

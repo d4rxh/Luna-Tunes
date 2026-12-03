@@ -30,6 +30,8 @@ import org.spotube.millennium.composables.MillenniumButton
 import org.spotube.millennium.composables.MillenniumButtonStyle
 import org.spotube.millennium.theme.MillenniumTheme
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +45,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import org.spotube.spotube.resources.iconsax.IconsaxColorSwatch
+import spotube.composeapp.generated.resources.settings_section_appearance
 
 import org.spotube.spotube.core.ui.theming.AppTheme
 import com.composeunstyled.Text
@@ -106,7 +112,6 @@ import spotube.composeapp.generated.resources.cookie_regular
 @Composable
 fun HomeScreen(viewModel: HomeScreenViewModel) {
     val navigationCommands = koinInject<NavigationCommands>()
-    val openSupport = LocalSupportPrompt.current
     val isSmallScreen = currentWindowWidthBreakpoint() isBelow WindowBreakpoints.Medium
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
@@ -177,14 +182,13 @@ fun HomeScreen(viewModel: HomeScreenViewModel) {
                             contentDescription = stringResource(Res.string.jam_screen_title)
                         )
                     }
-                    val supportLabel = stringResource(Res.string.support_button_label)
                     MillenniumIconButton(
-                        onClick = openSupport,
+                        onClick = { navigationCommands.navigateTo(Routes.ThemeSettings) },
                         style = MillenniumIconButtonStyle.Quiet
                     ) {
                         AppIcon(
-                            imageVector = Iconsax.IconsaxHeart2,
-                            contentDescription = supportLabel
+                            imageVector = Iconsax.IconsaxColorSwatch,
+                            contentDescription = stringResource(Res.string.settings_section_appearance)
                         )
                     }
                 }
@@ -445,19 +449,31 @@ private fun GenreTabs(
     LazyRow(
         state = rowState,
         modifier = Modifier.dragScrollable(rowState),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(genres) { genre ->
-            MillenniumButton(
-                onClick = { onGenreSelected(genre.id) },
-                style = if (selectedGenreId == genre.id) {
-                    MillenniumButtonStyle.Primary
-                } else {
-                    MillenniumButtonStyle.Secondary
-                }
+            val selected = selectedGenreId == genre.id
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(if (selected) AppTheme.colors.primary else AppTheme.colors.surfaceContainerHigh)
+                    .border(
+                        width = 1.dp,
+                        color = if (selected) AppTheme.colors.primary else AppTheme.colors.outline,
+                        shape = CircleShape,
+                    )
+                    .clickable { onGenreSelected(genre.id) }
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center,
             ) {
-                Text(genre.name)
+                Text(
+                    text = genre.name,
+                    style = AppTheme.typography.labelLarge.copy(
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    ),
+                    color = if (selected) AppTheme.colors.onPrimary else AppTheme.colors.onSurface,
+                )
             }
         }
     }

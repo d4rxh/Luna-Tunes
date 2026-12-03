@@ -158,11 +158,11 @@
     <string name="settings_preview_secondary">보조</string>
 
     <string name="settings_palette_title">팔레트</string>
-    <string name="settings_palette_subtitle_current">Millennium 강조 팔레트. 현재: %1$s</string>
+    <string name="settings_palette_subtitle_current">Luna Classic 강조 팔레트. 현재: %1$s</string>
     <string name="settings_palette_dialog_title">팔레트</string>
-    <string name="settings_palette_dialog_description">Millennium 강조 팔레트를 선택하고 라이트 및 다크 모드에서 미리 확인하세요.</string>
+    <string name="settings_palette_dialog_description">Luna Classic 강조 팔레트를 선택하고 라이트 및 다크 모드에서 미리 확인하세요.</string>
     <string name="settings_palette_label">팔레트</string>
-    <string name="settings_appearance_subtitle_palette">Millennium 팔레트 및 강조 색상. 현재: %1$s</string>
+    <string name="settings_appearance_subtitle_palette">Luna Classic 팔레트 및 강조 색상. 현재: %1$s</string>
     <string name="settings_palette_blue">블루</string>
     <string name="settings_palette_orange">오렌지</string>
     <string name="settings_palette_lime">라임</string>
