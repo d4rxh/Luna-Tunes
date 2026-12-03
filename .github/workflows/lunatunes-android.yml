@@ -1,0 +1,140 @@
+name: Build LunaTunes Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'PRIVACY_POLICY.md'
+      - 'assets/screenshots/**'
+      - 'assets/feature-graphics/**'
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: 'Publish or update GitHub Release with APK'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSE_WEBVIEW_REPO: KRTirtho/ComposeNativeWebview
+  COMPOSE_WEBVIEW_COMMIT: b11ac748de1219f9432338c067a2c5dafef3072a
+
+jobs:
+  build-android:
+    name: Build Android Release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout LunaTunes
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      # Gobley 0.3.7 expects Cargo's pre-1.100 build-script output layout
+      - name: Set up Rust 1.99.1
+        uses: dtolnay/rust-toolchain@1.99.1
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install native deps for ComposeNativeWebview publish
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libgtk-3-dev libcairo2-dev libsoup-3.0-dev libwebkit2gtk-4.1-dev
+
+      - name: Checkout & publish ComposeNativeWebview to mavenLocal
+        run: |
+          git clone https://github.com/${{ env.COMPOSE_WEBVIEW_REPO }}.git /tmp/compose-webview
+          cd /tmp/compose-webview
+          git checkout ${{ env.COMPOSE_WEBVIEW_COMMIT }}
+          chmod +x gradlew
+          ./gradlew :webview-compose:publishToMavenLocal
+
+      - name: Run theme & string validation tests
+        run: |
+          chmod +x gradlew
+          ./gradlew :composeApp:jvmTest --tests "*BuiltInThemesTest*" --tests "*ThemeSelectionTest*" --tests "*StringsXmlEscapesTest*" --tests "*ThemeRuntimeTest*"
+
+      - name: Configure Android signing keystore
+        working-directory: composeApp
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 --decode > "${{ github.workspace }}/composeApp/lunatunes-release.jks"
+            STORE_PW="$KEYSTORE_PASSWORD"
+            ALIAS="$KEYSTORE_KEY_ALIAS"
+            KEY_PW="$KEYSTORE_KEY_PASSWORD"
+          else
+            keytool -genkeypair -v \
+              -keystore "${{ github.workspace }}/composeApp/lunatunes-release.jks" \
+              -alias lunatunes \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass lunatunes-release \
+              -keypass lunatunes-release \
+              -dname "CN=LunaTunes, OU=d4rxh, O=LunaTunes, L=Unknown, S=Unknown, C=IN"
+            STORE_PW="lunatunes-release"
+            ALIAS="lunatunes"
+            KEY_PW="lunatunes-release"
+          fi
+          printf 'release.signing.storeFile=%s/composeApp/lunatunes-release.jks\nrelease.signing.storePassword=%s\nrelease.signing.keyAlias=%s\nrelease.signing.keyPassword=%s\n' \
+            "${{ github.workspace }}" "$STORE_PW" "$ALIAS" "$KEY_PW" >> local.properties
+
+      - name: Assemble LunaTunes Stable Release APK
+        run: ./gradlew :composeApp:assembleStableRelease
+
+      - name: Package APK
+        run: |
+          APK_FILE=$(find composeApp/build/outputs/apk -path "*elease*" -name "*.apk" -type f | head -1)
+          test -f "$APK_FILE" || { echo "::error::No release APK found"; exit 1; }
+          VERSION=$(./gradlew -q :composeApp:printVersion)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          cp "$APK_FILE" "LunaTunes-v${VERSION}-android-universal.apk"
+          cp "$APK_FILE" "LunaTunes-android-universal.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LunaTunes-Android-APK
+          path: LunaTunes-v${{ env.VERSION }}-android-universal.apk
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: ${{ github.event_name == 'push' || inputs.create_release == true }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: LunaTunes v${{ env.VERSION }}
+          body: |
+            ## LunaTunes v${{ env.VERSION }} — Pitch-Black & Sky-Blue Edition
+
+            - Custom **Luna Midnight** theme (`#030508` obsidian black + `#38BDF8` sky-blue accents)
+            - Custom LunaTunes moon-disc branding, launcher icons & wordmark
+            - Built-in NewPipe YouTube audio engine, LRCLIB synced lyrics, offline downloads & Group Jam
+            - Based on open-source [Spotube](https://github.com/team-spotube/spotube) (`AGPL-3.0`)
+          files: |
+            LunaTunes-v${{ env.VERSION }}-android-universal.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
