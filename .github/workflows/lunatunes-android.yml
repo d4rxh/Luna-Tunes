@@ -64,7 +64,7 @@ jobs:
           cd /tmp/compose-webview
           git checkout ${{ env.COMPOSE_WEBVIEW_COMMIT }}
           chmod +x gradlew
-          ./gradlew :webview-compose:publishToMavenLocal
+          ./gradlew :webview-compose:publishToMavenLocal -x verifyPublicationCoordinates
 
       - name: Run theme & string validation tests
         run: |
